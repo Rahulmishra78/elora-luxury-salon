@@ -88,6 +88,12 @@
     return null;
   }
 
+  function prefersReducedMotion() {
+    return Boolean(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  let closeMobileDrawerFn = null;
+
   function initNavigation() {
     const header = document.querySelector('header');
     const menuBtn = document.getElementById('mobile-menu-toggle');
@@ -101,6 +107,8 @@
       if (icon) icon.textContent = isOpen ? 'close' : 'menu';
       drawer.classList.toggle('hidden', !isOpen);
     }
+
+    closeMobileDrawerFn = () => setDrawerOpen(false);
 
     menuBtn.addEventListener('click', () => {
       const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
@@ -126,6 +134,107 @@
       ) {
         setDrawerOpen(false);
       }
+    });
+  }
+
+  function initPageTransitions() {
+    const main = document.querySelector('main');
+    if (!main) return;
+
+    let isNavigating = false;
+
+    // Reset state cleanly on browser back/forward (including bfcache restore)
+    global.addEventListener('pageshow', (event) => {
+      isNavigating = false;
+      main.classList.remove('elora-page-leaving');
+      if (closeMobileDrawerFn) closeMobileDrawerFn();
+
+      if (event.persisted && !prefersReducedMotion()) {
+        main.classList.remove('elora-page-reenter');
+        void main.offsetWidth;
+        main.classList.add('elora-page-reenter');
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (isNavigating || prefersReducedMotion()) return;
+      if (e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+      const anchor = e.target.closest('a[href]');
+      if (!anchor) return;
+      if (anchor.hasAttribute('download') || anchor.getAttribute('aria-disabled') === 'true') return;
+
+      const targetAttr = anchor.getAttribute('target');
+      if (targetAttr && targetAttr !== '_self') return;
+
+      const rawHref = anchor.getAttribute('href') || '';
+      if (
+        !rawHref ||
+        rawHref.startsWith('#') ||
+        rawHref.startsWith('mailto:') ||
+        rawHref.startsWith('tel:') ||
+        rawHref.startsWith('javascript:')
+      ) {
+        return;
+      }
+
+      let destUrl;
+      try {
+        destUrl = new URL(anchor.href, global.location.href);
+      } catch (err) {
+        return;
+      }
+
+      if (destUrl.origin !== global.location.origin) return;
+
+      // Same-document hash jump should scroll smoothly without page transition exit
+      if (
+        destUrl.pathname === global.location.pathname &&
+        destUrl.search === global.location.search &&
+        destUrl.hash
+      ) {
+        return;
+      }
+
+      e.preventDefault();
+      isNavigating = true;
+      main.classList.remove('elora-page-reenter');
+      main.classList.add('elora-page-leaving');
+
+      global.setTimeout(() => {
+        global.location.href = destUrl.href;
+      }, 160);
+    });
+  }
+
+  function initImageReveals() {
+    if (prefersReducedMotion()) return;
+
+    const images = Array.from(document.querySelectorAll('main img'));
+    if (!images.length) return;
+
+    images.forEach((img) => {
+      if (!img.getAttribute('src')) return;
+
+      if (img.complete && img.naturalWidth > 0) {
+        img.classList.add('elora-img-reveal');
+        return;
+      }
+
+      img.classList.add('elora-img-pending');
+
+      const reveal = () => {
+        img.classList.add('is-loaded');
+        img.removeEventListener('load', reveal);
+        img.removeEventListener('error', reveal);
+      };
+
+      img.addEventListener('load', reveal);
+      img.addEventListener('error', reveal);
+
+      // Re-check in case image finished loading between query and listener attachment
+      if (img.complete) reveal();
     });
   }
 
@@ -244,11 +353,15 @@
     formatINR,
     findService,
     initNavigation,
+    initPageTransitions,
+    initImageReveals,
     hydrateBusinessInfo
   };
 
   document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
+    initPageTransitions();
+    initImageReveals();
     hydrateBusinessInfo();
   });
 })(window);
