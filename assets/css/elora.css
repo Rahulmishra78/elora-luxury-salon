@@ -162,7 +162,153 @@ header nav[aria-label="Primary Navigation"] a[aria-current="page"]::after {
 }
 
 /* =========================================================
-   4. REDUCED MOTION SUPPORT
+   4. FLOATING WHATSAPP APPOINTMENT BOOKING DOCK
+   ========================================================= */
+.elora-wa-dock {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 35;
+  max-width: calc(100vw - 32px);
+}
+
+.elora-wa-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 5px;
+  border-radius: 9999px;
+  background-color: rgba(245, 240, 232, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid #D5C8B8;
+  box-shadow:
+    0 12px 28px -8px rgba(41, 35, 31, 0.22),
+    0 2px 8px rgba(41, 35, 31, 0.08);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease-out;
+}
+
+.elora-wa-trigger:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: #B99A70;
+  box-shadow:
+    0 16px 34px -8px rgba(41, 35, 31, 0.28),
+    0 4px 12px rgba(41, 35, 31, 0.1);
+}
+
+.elora-wa-trigger:active {
+  transform: translate3d(0, 0, 0);
+}
+
+.elora-wa-trigger:focus-visible {
+  outline: 2px solid #B99A70;
+  outline-offset: 3px;
+}
+
+.elora-wa-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #25D366 0%, #1EBE5D 55%, #128C7E 100%);
+  box-shadow:
+    0 4px 12px rgba(18, 140, 126, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.elora-wa-trigger:hover .elora-wa-icon {
+  transform: scale(1.04);
+}
+
+.elora-wa-svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.elora-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  background-color: #29231F;
+  color: #F5F0E8;
+  border: 1px solid rgba(185, 154, 112, 0.45);
+  font-family: "Lato", sans-serif;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 200ms ease-out,
+    border-color 200ms ease-out,
+    color 200ms ease-out;
+}
+
+.elora-wa-trigger:hover .elora-wa-btn {
+  background-color: #362E29;
+  border-color: #B99A70;
+  color: #FFFFFF;
+}
+
+@media (max-width: 1023px) {
+  .elora-wa-dock {
+    right: 20px;
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 639px) {
+  .elora-wa-dock {
+    right: calc(14px + env(safe-area-inset-right, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 28px);
+  }
+
+  .elora-wa-trigger {
+    gap: 6px;
+    padding: 4px 5px 4px 4px;
+  }
+
+  .elora-wa-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .elora-wa-svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .elora-wa-btn {
+    min-height: 36px;
+    padding: 0 13px;
+    font-size: 10.5px;
+    letter-spacing: 0.13em;
+  }
+}
+
+@media print {
+  .elora-wa-dock {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   5. REDUCED MOTION SUPPORT
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -181,7 +327,15 @@ header nav[aria-label="Primary Navigation"] a[aria-current="page"]::after {
     opacity: 1 !important;
   }
 
-  header nav[aria-label="Primary Navigation"] a::after {
+  header nav[aria-label="Primary Navigation"] a::after,
+  .elora-wa-trigger,
+  .elora-wa-icon,
+  .elora-wa-btn {
     transition: none !important;
+  }
+
+  .elora-wa-trigger:hover,
+  .elora-wa-trigger:hover .elora-wa-icon {
+    transform: none !important;
   }
 }
