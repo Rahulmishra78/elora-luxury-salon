@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — ÉLORA Luxury Unisex Salon</title>
+  <meta name="description" content="Explore ÉLORA Luxury Unisex Salon services — haircuts, balayage, keratin, facials, grooming, and bridal styling.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F5F0E8',
+        'deep-espresso': '#29231F',
+        'champagne-gold': '#B99A70',
+        'soft-beige': '#E5D9C9',
+        'muted-taupe': '#74675B',
+        'pure-white': '#FFFFFF',
+        'accent': '#B99A70',
+        'success': '#2E5A3E',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#29231F',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#B99A70',
+        'light-on-secondary': '#29231F',
+        'light-surface': '#F5F0E8',
+        'light-on-surface': '#29231F',
+        'light-surface-container': '#E5D9C9',
+        'light-on-surface-container': '#29231F',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#29231F',
+        'light-surface-variant': '#E5D9C9',
+        'light-on-surface-variant': '#5C5248',
+        'light-outline': '#B99A70',
+        'light-outline-variant': '#D5C8B8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-xl': ['48px', { lineHeight: '54px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-xl-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-reveal': '500ms',
+        'drawer-slide': '300ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Lato:wght@300;400;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/elora.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-deep-espresso">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- SHARED HEADER -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../01-home/Home.html" class="font-display text-headline-md tracking-widest text-light-on-surface uppercase min-h-11 inline-flex items-center">
+          <span>ÉLORA</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="../01-home/Home.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Home</a>
+          <a href="../02-about/About.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">About</a>
+          <a href="../03-services/Services.html" aria-current="page" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface border-b border-champagne-gold pb-1">Services</a>
+          <a href="../04-gallery/Gallery.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Gallery</a>
+          <a href="../06-contact/Contact.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="../05-book-appointment/BookAppointment.html" class="hidden sm:inline-flex items-center justify-center min-h-11 bg-light-primary text-light-on-primary px-6 py-3 rounded-sm uppercase tracking-widest font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-muted-taupe">
+            Book Appointment
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-light-outline-variant text-light-on-surface transition-colors duration-state-change hover:border-light-primary">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" class="hidden lg:hidden bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-md">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
+          <a href="../01-home/Home.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Home</a>
+          <a href="../02-about/About.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">About</a>
+          <a href="../03-services/Services.html" aria-current="page" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface border-l-2 border-champagne-gold pl-3">Services</a>
+          <a href="../04-gallery/Gallery.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Gallery</a>
+          <a href="../06-contact/Contact.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Contact</a>
+          <a href="../05-book-appointment/BookAppointment.html" class="mt-2 min-h-12 inline-flex items-center justify-center bg-light-primary text-light-on-primary px-6 py-3.5 rounded-sm uppercase tracking-widest font-label text-label-lg">Book Appointment</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- SERVICES HERO -->
+      <section class="bg-soft-beige border-b border-light-outline-variant py-section-sm lg:py-14">
+        <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md max-w-2xl">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+                THE SERVICE MENU
+              </span>
+              <h1 class="font-display text-display-lg-mobile md:text-headline-xl lg:text-display-lg text-light-on-surface text-balance">
+                Exceptional Care. Beautifully Delivered.
+              </h1>
+              <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Explore our carefully curated collection of hair, beauty, grooming, and bridal services.
+              </p>
+            </div>
+
+            <nav aria-label="Service Categories" class="flex flex-wrap gap-gutter-sm sm:gap-gutter-md">
+              <a href="#hair" class="min-h-11 inline-flex items-center font-label text-label-sm sm:text-label-lg uppercase tracking-widest px-4 py-2 border border-light-outline-variant bg-light-surface rounded-sm text-light-on-surface hover:border-champagne-gold transition-colors duration-state-change">01 Hair</a>
+              <a href="#colour" class="min-h-11 inline-flex items-center font-label text-label-sm sm:text-label-lg uppercase tracking-widest px-4 py-2 border border-light-outline-variant bg-light-surface rounded-sm text-light-on-surface hover:border-champagne-gold transition-colors duration-state-change">02 Colour</a>
+              <a href="#skin" class="min-h-11 inline-flex items-center font-label text-label-sm sm:text-label-lg uppercase tracking-widest px-4 py-2 border border-light-outline-variant bg-light-surface rounded-sm text-light-on-surface hover:border-champagne-gold transition-colors duration-state-change">03 Skin &amp; Beauty</a>
+              <a href="#grooming" class="min-h-11 inline-flex items-center font-label text-label-sm sm:text-label-lg uppercase tracking-widest px-4 py-2 border border-light-outline-variant bg-light-surface rounded-sm text-light-on-surface hover:border-champagne-gold transition-colors duration-state-change">04 Grooming</a>
+              <a href="#bridal" class="min-h-11 inline-flex items-center font-label text-label-sm sm:text-label-lg uppercase tracking-widest px-4 py-2 border border-light-outline-variant bg-light-surface rounded-sm text-light-on-surface hover:border-champagne-gold transition-colors duration-state-change">05 Bridal</a>
+            </nav>
+          </div>
+
+          <p class="font-body text-body-sm text-light-on-surface-variant border-t border-light-outline-variant pt-gutter-md">
+            <strong>Pricing Note:</strong> All INR rates listed below are illustrative starting placeholders. Final pricing is confirmed during your consultation based on hair length, density, and service scope.
+          </p>
+        </div>
+      </section>
+
+      <!-- CATEGORY 01 — HAIR -->
+      <section id="hair" class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-section-sm lg:py-section-lg border-b border-light-outline-variant">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md lg:sticky lg:top-28">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant border-b border-champagne-gold pb-1 self-start">CATEGORY 01</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+              Hair
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Architectural cuts, tailored blow-dries, and restorative scalp rituals designed for effortless daily wear.
+            </p>
+            <div class="aspect-[4/3] lg:aspect-[3/4] overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige mt-2">
+              <img src="../assets/images/hair-styling-cut.jpg" width="896" height="1200" loading="lazy" alt="Precision haircut and styling at ÉLORA" class="w-full h-full object-cover object-top">
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Women's Haircut</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">Starts at ₹2,200</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">60 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  In-depth consultation, soothing wash, bespoke architectural cut, and signature blow-dry finish.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Hair&amp;service=Women%27s+Haircut" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Men's Haircut</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">₹1,400</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">45 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Tailored scissor and clipper precision cut, invigorating scalp cleanse, and matte styling finish.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Hair&amp;service=Men%27s+Haircut" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Hair Styling</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">Starts at ₹2,500</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">60 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Editorial waves, sleek silhouettes, or sculptural updos crafted for evenings and milestone occasions.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Hair&amp;service=Hair+Styling" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Hair Wash &amp; Blow Dry</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">₹1,200</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">40 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3 text-balance">
+                  Nourishing botanical cleanse followed by a voluminous, long-lasting round-brush blow dry.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Hair&amp;service=Hair+Wash+%26+Blow+Dry" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="md:col-span-2 bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Hair Spa</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">₹3,200</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">75 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Deep restorative scalp and strand therapy with warm steam infusion and pressure-point massage to restore silkiness.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Hair&amp;service=Hair+Spa" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORY 02 — HAIR COLOUR & TREATMENTS -->
+      <section id="colour" class="bg-soft-beige border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md lg:sticky lg:top-28">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant border-b border-champagne-gold pb-1 self-start">CATEGORY 02</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              Hair Colour &amp; Treatments
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Luminous, ammonia-conscious colour artistry and bond-building smoothing rituals.
+            </p>
+            <div class="aspect-[4/3] lg:aspect-[3/4] overflow-hidden rounded-sm border border-light-outline-variant bg-light-surface mt-2">
+              <img src="../assets/images/hair-colour-balayage.jpg" width="1200" height="896" loading="lazy" alt="Dimensional hair colour and balayage at ÉLORA" class="w-full h-full object-cover">
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Global Hair Colour</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">Starts at ₹4,800</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">120 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Rich, even root-to-tip colour formulated for mirror shine and natural depth.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Hair+Colour+%26+Treatments&amp;service=Global+Hair+Colour" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Highlights</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">Starts at ₹5,800</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">150 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Finely woven ribbons of light placed to frame your features and add soft dimension.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Hair+Colour+%26+Treatments&amp;service=Highlights" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Balayage</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">Starts at ₹7,500</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">180 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Hand-painted, sun-lit gradients with a seamless root melt for low-maintenance elegance.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Hair+Colour+%26+Treatments&amp;service=Balayage" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Keratin Treatment</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">Starts at ₹6,800</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">150 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Humidity-shielding protein infusion that tames frizz while keeping natural body intact.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Hair+Colour+%26+Treatments&amp;service=Keratin+Treatment" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="md:col-span-2 bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Smoothening</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">Starts at ₹6,200</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">165 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Controlled silk-finish alignment with protective bond care for sleek, manageable texture.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Hair+Colour+%26+Treatments&amp;service=Smoothening" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORY 03 — SKIN & BEAUTY -->
+      <section id="skin" class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-section-sm lg:py-section-lg border-b border-light-outline-variant">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md lg:sticky lg:top-28">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant border-b border-champagne-gold pb-1 self-start">CATEGORY 03</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+              Skin &amp; Beauty
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Barrier-respecting facials, brightening rituals, and gentle beauty essentials in serene treatment rooms.
+            </p>
+            <div class="aspect-[4/3] lg:aspect-[3/4] overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige mt-2">
+              <img src="../assets/images/skin-facial-ritual.jpg" width="896" height="1200" loading="lazy" alt="Skin and beauty facial ritual at ÉLORA" class="w-full h-full object-cover object-center">
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Facial</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">₹3,500</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">60 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Custom-blended botanical hydration, lymphatic facial massage, and restorative mask therapy.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Skin+%26+Beauty&amp;service=Facial" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Cleanup</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">₹1,800</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">40 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Gentle pore purification, enzymatic exfoliation, and calming mist to refresh tired skin.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Skin+%26+Beauty&amp;service=Cleanup" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Detan</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">₹1,500</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">35 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Mild botanical brightening pack formulated to even tone and restore natural luminosity.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Skin+%26+Beauty&amp;service=Detan" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Waxing</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">Starts at ₹1,600</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">Full Arms &amp; Underarms · 45 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3 text-balance">
+                  Low-temperature, sensitive-skin botanical wax with soothing post-treatment aloe balm. Half arms, full legs, and custom zone combinations available on consultation.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Skin+%26+Beauty&amp;service=Waxing" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="md:col-span-2 bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Threading</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">₹400</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">Eyebrows &amp; Upper Lip · 20 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Architectural brow shaping and upper-lip precision threading tailored to your facial symmetry, finished with a cooling rosewater compress.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Skin+%26+Beauty&amp;service=Threading" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORY 04 — GROOMING -->
+      <section id="grooming" class="bg-soft-beige border-b border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md lg:sticky lg:top-28">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant border-b border-champagne-gold pb-1 self-start">CATEGORY 04</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+              Grooming
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Refined beard artistry, restorative head massages, and tailored grooming rituals.
+            </p>
+            <div class="aspect-[4/3] lg:aspect-[3/4] overflow-hidden rounded-sm border border-light-outline-variant bg-light-surface mt-2">
+              <img src="../assets/images/grooming-beard-sculpt.jpg" width="896" height="1200" loading="lazy" alt="Men's grooming and beard styling at ÉLORA" class="w-full h-full object-cover object-top">
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Beard Styling</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">₹950</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">35 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Hot-towel soften, precision razor detailing, and nourishing cedarwood beard oil finish.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Grooming&amp;service=Beard+Styling" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Beard Trim</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">₹650</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">25 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Crisp silhouette maintenance, cheek and neckline clean-up, and conditioning balm.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Grooming&amp;service=Beard+Trim" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Head Massage</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">₹1,200</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">35 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Warm botanical oil scalp, neck, and shoulder therapy to release deep tension.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Grooming&amp;service=Head+Massage" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Grooming Packages</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">₹3,600</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">90 mins</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Complete tailored haircut, hot-towel beard sculpt, express cleanup, and relaxing head massage.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Grooming&amp;service=Grooming+Packages" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORY 05 — BRIDAL & OCCASION -->
+      <section id="bridal" class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-section-sm lg:py-section-lg border-b border-light-outline-variant">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md lg:sticky lg:top-28">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant border-b border-champagne-gold pb-1 self-start">CATEGORY 05</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              Bridal &amp; Occasion
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Private suite styling, sculpted updos, and luminous pre-event skin preparation tailored for milestone celebrations. Final bridal package offerings &amp; makeup quotes confirmed upon studio consultation.
+            </p>
+            <div class="flex flex-col gap-1.5 mt-2">
+              <div class="aspect-[4/3] lg:aspect-[3/4] overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+                <img src="../assets/images/bridal-demo-waves.jpg" width="896" height="1200" loading="lazy" alt="Demonstration bridal hair styling look with soft waves and gold hairpins" class="w-full h-full object-cover object-top">
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant italic">Demonstration bridal look — replace with verified studio portfolio photography.</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Bridal Hair &amp; Draping Trial</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">Starts at ₹4,500</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">90 mins · Illustrative starting placeholder</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  One-on-one consultation to test floral placement, dupatta pinning, and two bespoke hair silhouettes.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Bridal+%26+Occasion&amp;service=Bridal+Hair+%26+Draping+Trial" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Signature Bridal Hair Styling</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">Starts at ₹8,500</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">120 mins · Illustrative starting placeholder</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Long-wear architectural chignon, soft waves, or traditional braidwork secured for ceremonial photography.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Bridal+%26+Occasion&amp;service=Signature+Bridal+Hair+Styling" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+
+            <article class="md:col-span-2 bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Pre-Bridal Radiance Ritual</h3>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">Starts at ₹6,000</span>
+                </div>
+                <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mt-1">90 mins · Illustrative starting placeholder</p>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-3">
+                  Curated hydration facial, gentle botanical body polish, and restorative scalp gloss 48 hours before your celebration. Custom bridal makeup pairings quoted upon enquiry.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../05-book-appointment/BookAppointment.html?category=Bridal+%26+Occasion&amp;service=Pre-Bridal+Radiance+Ritual" class="min-h-11 inline-flex items-center font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book Service</a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING NOTE & BOOKING CTA -->
+      <section class="max-w-4xl mx-auto px-page-margin lg:px-gutter-xl py-section-sm lg:py-section-lg text-center flex flex-col items-center gap-gutter-lg">
+        <p class="font-body text-body-sm text-light-on-surface-variant italic max-w-xl">
+          Note: Final pricing may vary depending on hair length, treatment requirements and consultation. All INR rates listed above are illustrative placeholders.
+        </p>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+          Unsure Which Treatment Suits You Best?
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+          Share your preferences and our senior specialists will recommend a personalized experience before confirming your slot.
+        </p>
+        <a href="../05-book-appointment/BookAppointment.html" class="min-h-12 inline-flex items-center justify-center bg-light-primary text-light-on-primary px-8 py-4 rounded-sm uppercase tracking-widest font-label text-label-lg transition-colors duration-state-change hover:bg-muted-taupe">
+          Request an Appointment
+        </a>
+      </section>
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <footer class="bg-deep-espresso text-warm-ivory border-t border-muted-taupe">
+      <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-10 lg:py-14">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-10 border-b border-muted-taupe">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <span class="font-display text-headline-md tracking-widest uppercase text-warm-ivory">ÉLORA</span>
+            <p class="font-body text-body-md text-soft-beige max-w-xs">
+              Where Beauty Meets Artistry. Your Style. Our Artistry. An Experience Beyond Ordinary.
+            </p>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-champagne-gold mb-1">Navigate</span>
+            <a href="../01-home/Home.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Home</a>
+            <a href="../02-about/About.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">About ÉLORA</a>
+            <a href="../03-services/Services.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Services</a>
+            <a href="../04-gallery/Gallery.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Gallery</a>
+            <a href="../05-book-appointment/BookAppointment.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Book Appointment</a>
+            <a href="../06-contact/Contact.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Contact</a>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-champagne-gold mb-1">Services</span>
+            <a href="../03-services/Services.html#hair" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Hair Styling &amp; Haircuts</a>
+            <a href="../03-services/Services.html#colour" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Hair Colour &amp; Treatments</a>
+            <a href="../03-services/Services.html#skin" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Skin &amp; Beauty</a>
+            <a href="../03-services/Services.html#grooming" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Grooming &amp; Self Care</a>
+            <a href="../03-services/Services.html#bridal" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Bridal &amp; Occasion</a>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-champagne-gold mb-1">Visit &amp; Hours</span>
+            <p data-elora-address class="font-body text-body-sm text-soft-beige">[Salon Address Placeholder — Pending Verification]</p>
+            <p data-elora-hours-compact class="font-body text-body-sm text-soft-beige">Tue – Sun: 10:00 AM – 8:30 PM (Mon Closed)</p>
+            <p class="font-body text-body-sm text-soft-beige">Phone: <span data-elora-phone-text>+91 98XXX XXXXX (Placeholder)</span></p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+              <a data-elora-whatsapp-link class="font-label text-label-sm uppercase tracking-widest text-champagne-gold border-b border-champagne-gold pb-0.5 hover:text-warm-ivory">WhatsApp</a>
+              <span data-elora-social data-elora-social-context="footer"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-soft-beige">
+          <p class="font-body text-body-sm">© 2026 ÉLORA Luxury Unisex Salon. Brand showcase.</p>
+          <p class="font-body text-body-sm">All rates and contact details are illustrative placeholders.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../assets/js/salon-config.js"></script>
+</body>
+</html>
