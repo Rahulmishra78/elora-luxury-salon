@@ -99,6 +99,169 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Lato:wght@300;400;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/elora.css">
+  <style>
+    /* Editorial Asymmetric Masonry Portfolio — scoped strictly to Gallery */
+    #gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      row-gap: 2.75rem;
+      column-gap: 1.5rem;
+      align-items: start;
+    }
+
+    #gallery-grid .gallery-media {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #gallery-grid .gallery-item.is-featured-plate .gallery-title {
+      font-size: 26px;
+      line-height: 32px;
+    }
+
+    /* Subtle editorial zine rhythm on narrow viewports without overflow */
+    @media (max-width: 639px) {
+      #gallery-grid[data-filter-mode="all"] .gallery-item:nth-child(4n + 3),
+      #gallery-grid[data-filter-mode="filtered"] .gallery-item[data-vis-idx="2"] {
+        width: 90%;
+        margin-left: auto;
+      }
+
+      #gallery-grid[data-filter-mode="all"] .gallery-item:nth-child(4n + 4) {
+        width: 90%;
+        margin-right: auto;
+      }
+    }
+
+    /* Tablet (640px – 1023px): 12-column asymmetric pairing */
+    @media (min-width: 640px) and (max-width: 1023px) {
+      #gallery-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: 1.5rem;
+        row-gap: 2.5rem;
+        grid-auto-flow: dense;
+      }
+
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="01"] { grid-column: 1 / 8; grid-row: 1 / 3; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="02"] { grid-column: 8 / 13; grid-row: 1; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="03"] { grid-column: 8 / 13; grid-row: 2; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="04"] { grid-column: 1 / 7; grid-row: 3; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="05"] { grid-column: 7 / 13; grid-row: 3; margin-top: 2rem; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="06"] { grid-column: 1 / 13; grid-row: 4; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="07"] { grid-column: 1 / 6; grid-row: 5; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="08"] { grid-column: 6 / 13; grid-row: 5; margin-top: 1.5rem; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="09"] { grid-column: 1 / 7; grid-row: 6; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="10"] { grid-column: 7 / 13; grid-row: 6; margin-top: 2rem; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="11"] { grid-column: 1 / 6; grid-row: 7; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="12"] { grid-column: 6 / 13; grid-row: 7; margin-top: 1.5rem; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="13"] { grid-column: 1 / 7; grid-row: 8; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="14"] { grid-column: 7 / 13; grid-row: 8; margin-top: 2rem; }
+
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="1"] .gallery-item[data-vis-idx="0"] { grid-column: 1 / 13; }
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="2"] .gallery-item[data-vis-idx="0"] { grid-column: 1 / 8; }
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="2"] .gallery-item[data-vis-idx="1"] { grid-column: 8 / 13; margin-top: 2rem; }
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="3"] .gallery-item[data-vis-idx="0"] { grid-column: 1 / 8; grid-row: 1 / 3; }
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="3"] .gallery-item[data-vis-idx="1"] { grid-column: 8 / 13; grid-row: 1; }
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="3"] .gallery-item[data-vis-idx="2"] { grid-column: 8 / 13; grid-row: 2; }
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="4"] .gallery-item[data-vis-idx="0"] { grid-column: 1 / 7; }
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="4"] .gallery-item[data-vis-idx="1"] { grid-column: 7 / 13; margin-top: 2rem; }
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="4"] .gallery-item[data-vis-idx="2"] { grid-column: 1 / 6; }
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="4"] .gallery-item[data-vis-idx="3"] { grid-column: 6 / 13; margin-top: 1.5rem; }
+    }
+
+    /* Desktop (>= 1024px): Editorial Asymmetric Masonry Composition */
+    @media (min-width: 1024px) {
+      #gallery-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: 2.5rem;
+        row-gap: 3.75rem;
+        grid-auto-flow: dense;
+      }
+
+      /* Act I: Hero Lead Plate (01) beside Stacked Counterpoints (02, 03) */
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="01"] { grid-column: 1 / 8; grid-row: 1 / 3; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="02"] { grid-column: 8 / 13; grid-row: 1; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="03"] { grid-column: 9 / 13; grid-row: 2; }
+
+      /* Act II: Dimensional Colour (04) & Grooming Taper (05) with architectural gutter */
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="04"] { grid-column: 1 / 8; grid-row: 3; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="05"] { grid-column: 9 / 13; grid-row: 3; margin-top: 2.75rem; }
+
+      /* Panoramic Studio Break (06) paired with Square Gloss Study (07) */
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="06"] { grid-column: 1 / 9; grid-row: 4; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="07"] { grid-column: 9 / 13; grid-row: 4; margin-top: 3.5rem; }
+
+      /* Act III: Staggered Bridal Portfolio Folio (08, 09, 10) */
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="08"] { grid-column: 1 / 6; grid-row: 5; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="09"] { grid-column: 6 / 10; grid-row: 5; margin-top: 3.5rem; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="10"] { grid-column: 10 / 13; grid-row: 5; margin-top: 1.25rem; }
+
+      /* Bridal Radiance (11) & Wide Botanical Apothecary (12) */
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="11"] { grid-column: 2 / 6; grid-row: 6; margin-top: 2.5rem; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="12"] { grid-column: 7 / 13; grid-row: 6; }
+
+      /* Act IV Finale: Restorative Skin Ritual (13) & Tailored Grooming (14) */
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="13"] { grid-column: 1 / 6; grid-row: 7; }
+      #gallery-grid[data-filter-mode="all"] .gallery-item[data-plate="14"] { grid-column: 7 / 12; grid-row: 7; margin-top: 3rem; }
+
+      /* Filtered Category Compositions */
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="1"] .gallery-item[data-vis-idx="0"] {
+        grid-column: 2 / 12;
+      }
+
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="2"] .gallery-item[data-vis-idx="0"] {
+        grid-column: 1 / 8;
+      }
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="2"] .gallery-item[data-vis-idx="1"] {
+        grid-column: 8 / 13;
+        margin-top: 3.25rem;
+      }
+
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="3"] .gallery-item[data-vis-idx="0"] {
+        grid-column: 1 / 8;
+        grid-row: 1 / 3;
+      }
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="3"] .gallery-item[data-vis-idx="1"] {
+        grid-column: 8 / 13;
+        grid-row: 1;
+      }
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="3"] .gallery-item[data-vis-idx="2"] {
+        grid-column: 9 / 13;
+        grid-row: 2;
+      }
+
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="4"] .gallery-item[data-vis-idx="0"] {
+        grid-column: 1 / 7;
+        grid-row: 1 / 3;
+      }
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="4"] .gallery-item[data-vis-idx="1"] {
+        grid-column: 7 / 10;
+        grid-row: 1;
+        margin-top: 2rem;
+      }
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="4"] .gallery-item[data-vis-idx="2"] {
+        grid-column: 10 / 13;
+        grid-row: 1;
+      }
+      #gallery-grid[data-filter-mode="filtered"][data-vis-count="4"] .gallery-item[data-vis-idx="3"] {
+        grid-column: 8 / 13;
+        grid-row: 2;
+      }
+
+      #gallery-grid .gallery-item.is-featured-plate .gallery-title {
+        font-size: 28px;
+        line-height: 34px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #gallery-grid img {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-deep-espresso">
   <div id="page-shell" class="min-h-screen flex flex-col">
@@ -175,188 +338,203 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- ASYMMETRIC PORTFOLIO GRID (14 Unique Photographs — Zero Duplicates) -->
-      <section class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl pb-section-sm lg:pb-section-lg">
-        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
+      <!-- ASYMMETRIC EDITORIAL MASONRY GRID (14 Unique Photographs — Zero Duplicates) -->
+      <section class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl pb-section-sm lg:pb-section-lg pt-gutter-md">
+        <div id="gallery-grid" data-filter-mode="all" data-vis-count="14">
 
-          <figure data-category="hair-styling" data-title="Luminous Layered Blowout" data-category-label="Hair Styling" data-book-category="Hair" data-book-service="Hair Wash &amp; Blow Dry" data-description="Softly graduated layers finished with a tension-set round-brush blowout for natural movement and mirror-like shine." class="gallery-item lg:col-span-5 group flex flex-col gap-gutter-xs">
+          <figure data-plate="01" data-category="hair-styling" data-title="Luminous Layered Blowout" data-category-label="Hair Styling" data-book-category="Hair" data-book-service="Hair Wash &amp; Blow Dry" data-description="Softly graduated layers finished with a tension-set round-brush blowout for natural movement and mirror-like shine." class="gallery-item is-featured-plate group flex flex-col gap-gutter-xs">
             <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Luminous Layered Blowout in lightbox">
-              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
-                <img src="../assets/images/hero-layered-blowout.jpg" width="896" height="1200" loading="eager" alt="Softly layered luminous dark hair campaign portrait" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              <div class="gallery-media aspect-[3/4] rounded-sm border border-light-outline-variant bg-soft-beige group-hover:border-champagne-gold transition-colors duration-state-change">
+                <img src="../assets/images/hero-layered-blowout.jpg" width="896" height="1200" loading="eager" alt="Softly layered luminous dark hair campaign portrait" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
               </div>
-              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
-                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Luminous Layered Blowout</span>
+              <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/70 w-full">
+                <span class="font-mono text-mono-md text-muted-taupe tabular-nums">01 · Featured Plate</span>
                 <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Hair Styling</span>
               </div>
+              <h2 class="gallery-title font-headline text-title-lg font-medium text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Luminous Layered Blowout</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-lg">Softly graduated layers finished with a tension-set round-brush blowout for natural movement and mirror-like shine.</p>
             </button>
             <a href="../05-book-appointment/BookAppointment.html?category=Hair&amp;service=Hair+Wash+%26+Blow+Dry" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
           </figure>
 
-          <figure data-category="hair-styling" data-title="Editorial Wave Shaping" data-category-label="Hair Styling" data-book-category="Hair" data-book-service="Hair Styling" data-description="Hand-sculpted fluid waves styled with lightweight botanical gloss for effortless volume and soft movement." class="gallery-item lg:col-span-7 group flex flex-col gap-gutter-xs">
+          <figure data-plate="02" data-category="hair-styling" data-title="Editorial Wave Shaping" data-category-label="Hair Styling" data-book-category="Hair" data-book-service="Hair Styling" data-description="Hand-sculpted fluid waves styled with lightweight botanical gloss for effortless volume and soft movement." class="gallery-item group flex flex-col gap-gutter-xs">
             <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Editorial Wave Shaping in lightbox">
-              <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
-                <img src="../assets/images/hero-wave-shaping.jpg" width="1200" height="896" loading="eager" alt="Stylist hands crafting fluid waves with precision" class="w-full h-full object-cover saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              <div class="gallery-media aspect-[16/10] rounded-sm border border-light-outline-variant bg-soft-beige group-hover:border-champagne-gold transition-colors duration-state-change">
+                <img src="../assets/images/hero-wave-shaping.jpg" width="1200" height="896" loading="eager" alt="Stylist hands crafting fluid waves with precision" class="w-full h-full object-cover object-center saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
               </div>
-              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
-                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Editorial Wave Shaping</span>
+              <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/70 w-full">
+                <span class="font-mono text-mono-md text-muted-taupe tabular-nums">02</span>
                 <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Hair Styling</span>
               </div>
+              <h2 class="gallery-title font-headline text-title-lg font-medium text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Editorial Wave Shaping</h2>
             </button>
             <a href="../05-book-appointment/BookAppointment.html?category=Hair&amp;service=Hair+Styling" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
           </figure>
 
-          <figure data-category="hair-styling" data-title="Architectural Bob" data-category-label="Hair Styling" data-book-category="Hair" data-book-service="Women's Haircut" data-description="Precision jawline bob with clean internal graduation, tailored to frame cheekbones and hold its silhouette effortlessly." class="gallery-item lg:col-span-4 group flex flex-col gap-gutter-xs">
+          <figure data-plate="03" data-category="hair-styling" data-title="Architectural Bob" data-category-label="Hair Styling" data-book-category="Hair" data-book-service="Women's Haircut" data-description="Precision jawline bob with clean internal graduation, tailored to frame cheekbones and hold its silhouette effortlessly." class="gallery-item group flex flex-col gap-gutter-xs">
             <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Architectural Bob in lightbox">
-              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
-                <img src="../assets/images/hair-styling-cut.jpg" width="896" height="1200" loading="lazy" alt="Precision bob haircut in golden natural light" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              <div class="gallery-media aspect-[3/4] rounded-sm border border-light-outline-variant bg-soft-beige group-hover:border-champagne-gold transition-colors duration-state-change">
+                <img src="../assets/images/hair-styling-cut.jpg" width="896" height="1200" loading="lazy" alt="Precision bob haircut in golden natural light" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
               </div>
-              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
-                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Architectural Bob</span>
+              <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/70 w-full">
+                <span class="font-mono text-mono-md text-muted-taupe tabular-nums">03</span>
                 <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Hair Styling</span>
               </div>
+              <h2 class="gallery-title font-headline text-title-lg font-medium text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Architectural Bob</h2>
             </button>
             <a href="../05-book-appointment/BookAppointment.html?category=Hair&amp;service=Women%27s+Haircut" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
           </figure>
 
-          <figure data-category="hair-colour" data-title="Caramel Espresso Balayage" data-category-label="Hair Colour" data-book-category="Hair Colour &amp; Treatments" data-book-service="Balayage" data-description="Hand-painted warm caramel ribbons blended seamlessly into a deep espresso base for sun-lit dimension and low-maintenance grow-out." class="gallery-item lg:col-span-4 group flex flex-col gap-gutter-xs">
+          <figure data-plate="04" data-category="hair-colour" data-title="Caramel Espresso Balayage" data-category-label="Hair Colour" data-book-category="Hair Colour &amp; Treatments" data-book-service="Balayage" data-description="Hand-painted warm caramel ribbons blended seamlessly into a deep espresso base for sun-lit dimension and low-maintenance grow-out." class="gallery-item group flex flex-col gap-gutter-xs">
             <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Caramel Espresso Balayage in lightbox">
-              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
-                <img src="../assets/images/hair-colour-balayage.jpg" width="1200" height="896" loading="lazy" alt="Warm espresso and caramel balayage hair colour" class="w-full h-full object-cover saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              <div class="gallery-media aspect-[16/10] rounded-sm border border-light-outline-variant bg-soft-beige group-hover:border-champagne-gold transition-colors duration-state-change">
+                <img src="../assets/images/hair-colour-balayage.jpg" width="1200" height="896" loading="lazy" alt="Warm espresso and caramel balayage hair colour" class="w-full h-full object-cover object-center saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
               </div>
-              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
-                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Caramel Espresso Balayage</span>
+              <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/70 w-full">
+                <span class="font-mono text-mono-md text-muted-taupe tabular-nums">04</span>
                 <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Hair Colour</span>
               </div>
+              <h2 class="gallery-title font-headline text-title-lg font-medium text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Caramel Espresso Balayage</h2>
             </button>
             <a href="../05-book-appointment/BookAppointment.html?category=Hair+Colour+%26+Treatments&amp;service=Balayage" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
           </figure>
 
-          <figure data-category="mens-grooming" data-title="Textured Classic Taper" data-category-label="Men's Grooming" data-book-category="Hair" data-book-service="Men's Haircut" data-description="Scissor-over-comb taper with natural crown texture and clean neckline detailing tailored to facial structure." class="gallery-item lg:col-span-4 group flex flex-col gap-gutter-xs">
+          <figure data-plate="05" data-category="mens-grooming" data-title="Textured Classic Taper" data-category-label="Men's Grooming" data-book-category="Hair" data-book-service="Men's Haircut" data-description="Scissor-over-comb taper with natural crown texture and clean neckline detailing tailored to facial structure." class="gallery-item group flex flex-col gap-gutter-xs">
             <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Textured Classic Taper in lightbox">
-              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
-                <img src="../assets/images/mens-taper-cut.jpg" width="896" height="1200" loading="lazy" alt="Classic textured men's taper haircut" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              <div class="gallery-media aspect-[3/4] rounded-sm border border-light-outline-variant bg-soft-beige group-hover:border-champagne-gold transition-colors duration-state-change">
+                <img src="../assets/images/mens-taper-cut.jpg" width="896" height="1200" loading="lazy" alt="Classic textured men's taper haircut" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
               </div>
-              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
-                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Textured Classic Taper</span>
+              <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/70 w-full">
+                <span class="font-mono text-mono-md text-muted-taupe tabular-nums">05</span>
                 <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Men's Grooming</span>
               </div>
+              <h2 class="gallery-title font-headline text-title-lg font-medium text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Textured Classic Taper</h2>
             </button>
             <a href="../05-book-appointment/BookAppointment.html?category=Hair&amp;service=Men%27s+Haircut" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
           </figure>
 
-          <figure data-category="interiors" data-title="Private Atelier &amp; Styling Suite" data-category-label="Salon Interiors" data-book-category="" data-book-service="" data-description="Quiet studio station with cognac leather seating, travertine stone counters, arched brushed brass mirrors, and diffused natural daylight." class="gallery-item sm:col-span-2 lg:col-span-8 group flex flex-col gap-gutter-xs">
+          <figure data-plate="06" data-category="interiors" data-title="Private Atelier &amp; Styling Suite" data-category-label="Salon Interiors" data-book-category="" data-book-service="" data-description="Quiet studio station with cognac leather seating, travertine stone counters, arched brushed brass mirrors, and diffused natural daylight." class="gallery-item group flex flex-col gap-gutter-xs">
             <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Private Atelier and Styling Suite in lightbox">
-              <div class="aspect-[16/9] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
-                <img src="../assets/images/private-atelier-station.jpg" width="1200" height="896" loading="lazy" alt="ÉLORA luxury minimalist salon styling station with cognac leather chair and arched brass mirror" class="w-full h-full object-cover saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              <div class="gallery-media aspect-[16/9] rounded-sm border border-light-outline-variant bg-soft-beige group-hover:border-champagne-gold transition-colors duration-state-change">
+                <img src="../assets/images/private-atelier-station.jpg" width="1200" height="896" loading="lazy" alt="ÉLORA luxury minimalist salon styling station with cognac leather chair and arched brass mirror" class="w-full h-full object-cover object-center saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
               </div>
-              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
-                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Private Atelier &amp; Styling Suite</span>
+              <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/70 w-full">
+                <span class="font-mono text-mono-md text-muted-taupe tabular-nums">06 · Architecture</span>
                 <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Salon Interiors</span>
               </div>
+              <h2 class="gallery-title font-headline text-title-lg font-medium text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Private Atelier &amp; Styling Suite</h2>
             </button>
             <a href="../05-book-appointment/BookAppointment.html" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book a Studio Visit</a>
           </figure>
 
-          <figure data-category="hair-colour" data-title="Espresso Mirror Gloss" data-category-label="Hair Colour" data-book-category="Hair Colour &amp; Treatments" data-book-service="Global Hair Colour" data-description="Ammonia-free demi-permanent colour glaze that enriches natural brunette tones while sealing the cuticle for glass-like lustre." class="gallery-item lg:col-span-4 group flex flex-col gap-gutter-xs">
+          <figure data-plate="07" data-category="hair-colour" data-title="Espresso Mirror Gloss" data-category-label="Hair Colour" data-book-category="Hair Colour &amp; Treatments" data-book-service="Global Hair Colour" data-description="Ammonia-free demi-permanent colour glaze that enriches natural brunette tones while sealing the cuticle for glass-like lustre." class="gallery-item group flex flex-col gap-gutter-xs">
             <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Espresso Mirror Gloss in lightbox">
-              <div class="aspect-square w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
-                <img src="../assets/images/espresso-mirror-gloss.jpg" width="1024" height="1024" loading="lazy" alt="Mirror-shine chocolate brunette hair gloss" class="w-full h-full object-cover saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              <div class="gallery-media aspect-square rounded-sm border border-light-outline-variant bg-soft-beige group-hover:border-champagne-gold transition-colors duration-state-change">
+                <img src="../assets/images/espresso-mirror-gloss.jpg" width="1024" height="1024" loading="lazy" alt="Mirror-shine chocolate brunette hair gloss" class="w-full h-full object-cover object-center saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
               </div>
-              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
-                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Espresso Mirror Gloss</span>
+              <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/70 w-full">
+                <span class="font-mono text-mono-md text-muted-taupe tabular-nums">07</span>
                 <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Hair Colour</span>
               </div>
+              <h2 class="gallery-title font-headline text-title-lg font-medium text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Espresso Mirror Gloss</h2>
             </button>
             <a href="../05-book-appointment/BookAppointment.html?category=Hair+Colour+%26+Treatments&amp;service=Global+Hair+Colour" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
           </figure>
 
-          <figure data-category="bridal" data-title="Sculptural Evening Chignon" data-category-label="Bridal" data-book-category="Bridal &amp; Occasion" data-book-service="Signature Bridal Hair Styling" data-description="Modern low chignon crafted with soft face-framing tendrils, engineered for all-evening comfort during bridal and formal occasions." class="gallery-item lg:col-span-4 group flex flex-col gap-gutter-xs">
+          <figure data-plate="08" data-category="bridal" data-title="Sculptural Evening Chignon" data-category-label="Bridal" data-book-category="Bridal &amp; Occasion" data-book-service="Signature Bridal Hair Styling" data-description="Modern low chignon crafted with soft face-framing tendrils, engineered for all-evening comfort during bridal and formal occasions." class="gallery-item group flex flex-col gap-gutter-xs">
             <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Sculptural Evening Chignon in lightbox">
-              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
-                <img src="../assets/images/bridal-chignon.jpg" width="896" height="1200" loading="lazy" alt="Modern sculptural chignon updo with soft tendrils" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              <div class="gallery-media aspect-[3/4] rounded-sm border border-light-outline-variant bg-soft-beige group-hover:border-champagne-gold transition-colors duration-state-change">
+                <img src="../assets/images/bridal-chignon.jpg" width="896" height="1200" loading="lazy" alt="Modern sculptural chignon updo with soft tendrils" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
               </div>
-              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
-                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Sculptural Evening Chignon</span>
+              <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/70 w-full">
+                <span class="font-mono text-mono-md text-muted-taupe tabular-nums">08</span>
                 <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Bridal</span>
               </div>
+              <h2 class="gallery-title font-headline text-title-lg font-medium text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Sculptural Evening Chignon</h2>
             </button>
             <a href="../05-book-appointment/BookAppointment.html?category=Bridal+%26+Occasion&amp;service=Signature+Bridal+Hair+Styling" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
           </figure>
 
-          <figure data-category="bridal" data-title="Gold-Pinned Bridal Waves (Demo Look)" data-category-label="Bridal · Demo Placeholder" data-book-category="Bridal &amp; Occasion" data-book-service="Bridal Hair &amp; Draping Trial" data-description="Demonstration look (editable placeholder): Glossy side-swept waves accented with botanical gold pins. Replace with verified salon bridal photography." class="gallery-item lg:col-span-4 group flex flex-col gap-gutter-xs">
+          <figure data-plate="09" data-category="bridal" data-title="Gold-Pinned Bridal Waves (Demo Look)" data-category-label="Bridal · Demo Placeholder" data-book-category="Bridal &amp; Occasion" data-book-service="Bridal Hair &amp; Draping Trial" data-description="Demonstration look (editable placeholder): Glossy side-swept waves accented with botanical gold pins. Replace with verified salon bridal photography." class="gallery-item group flex flex-col gap-gutter-xs">
             <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Gold-Pinned Bridal Waves demonstration look in lightbox">
-              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
-                <img src="../assets/images/bridal-demo-waves.jpg" width="896" height="1200" loading="lazy" alt="Demonstration bridal look: glossy espresso waves with gold botanical hairpins" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              <div class="gallery-media aspect-[4/5] rounded-sm border border-light-outline-variant bg-soft-beige group-hover:border-champagne-gold transition-colors duration-state-change">
+                <img src="../assets/images/bridal-demo-waves.jpg" width="896" height="1200" loading="lazy" alt="Demonstration bridal look: glossy espresso waves with gold botanical hairpins" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
               </div>
-              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
-                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Gold-Pinned Bridal Waves</span>
+              <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/70 w-full">
+                <span class="font-mono text-mono-md text-muted-taupe tabular-nums">09</span>
                 <span class="font-label text-label-sm uppercase tracking-widest text-muted-taupe shrink-0">Bridal · Demo</span>
               </div>
+              <h2 class="gallery-title font-headline text-title-lg font-medium text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Gold-Pinned Bridal Waves</h2>
             </button>
             <a href="../05-book-appointment/BookAppointment.html?category=Bridal+%26+Occasion&amp;service=Bridal+Hair+%26+Draping+Trial" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
           </figure>
 
-          <figure data-category="bridal" data-title="Jasmine Low Bridal Bun (Demo Look)" data-category-label="Bridal · Demo Placeholder" data-book-category="Bridal &amp; Occasion" data-book-service="Signature Bridal Hair Styling" data-description="Demonstration look (editable placeholder): Textured low bridal bun with fresh ivory jasmine buds. Replace with verified salon bridal photography." class="gallery-item lg:col-span-4 group flex flex-col gap-gutter-xs">
+          <figure data-plate="10" data-category="bridal" data-title="Jasmine Low Bridal Bun (Demo Look)" data-category-label="Bridal · Demo Placeholder" data-book-category="Bridal &amp; Occasion" data-book-service="Signature Bridal Hair Styling" data-description="Demonstration look (editable placeholder): Textured low bridal bun with fresh ivory jasmine buds. Replace with verified salon bridal photography." class="gallery-item group flex flex-col gap-gutter-xs">
             <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Jasmine Low Bridal Bun demonstration look in lightbox">
-              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
-                <img src="../assets/images/bridal-demo-bun.jpg" width="896" height="1200" loading="lazy" alt="Demonstration bridal look: textured low bridal bun with ivory jasmine buds" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              <div class="gallery-media aspect-[2/3] rounded-sm border border-light-outline-variant bg-soft-beige group-hover:border-champagne-gold transition-colors duration-state-change">
+                <img src="../assets/images/bridal-demo-bun.jpg" width="896" height="1200" loading="lazy" alt="Demonstration bridal look: textured low bridal bun with ivory jasmine buds" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
               </div>
-              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
-                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Jasmine Low Bridal Bun</span>
+              <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/70 w-full">
+                <span class="font-mono text-mono-md text-muted-taupe tabular-nums">10</span>
                 <span class="font-label text-label-sm uppercase tracking-widest text-muted-taupe shrink-0">Bridal · Demo</span>
               </div>
+              <h2 class="gallery-title font-headline text-title-lg font-medium text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Jasmine Low Bridal Bun</h2>
             </button>
             <a href="../05-book-appointment/BookAppointment.html?category=Bridal+%26+Occasion&amp;service=Signature+Bridal+Hair+Styling" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
           </figure>
 
-          <figure data-category="bridal" data-title="Luminous Bridal Radiance (Demo Look)" data-category-label="Bridal · Demo Placeholder" data-book-category="Bridal &amp; Occasion" data-book-service="Pre-Bridal Radiance Ritual" data-description="Demonstration look (editable placeholder): Dewy pre-bridal skin prep and soft champagne-bronze finish. Replace with verified salon bridal photography." class="gallery-item lg:col-span-5 group flex flex-col gap-gutter-xs">
+          <figure data-plate="11" data-category="bridal" data-title="Luminous Bridal Radiance (Demo Look)" data-category-label="Bridal · Demo Placeholder" data-book-category="Bridal &amp; Occasion" data-book-service="Pre-Bridal Radiance Ritual" data-description="Demonstration look (editable placeholder): Dewy pre-bridal skin prep and soft champagne-bronze finish. Replace with verified salon bridal photography." class="gallery-item group flex flex-col gap-gutter-xs">
             <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Luminous Bridal Radiance demonstration look in lightbox">
-              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
-                <img src="../assets/images/bridal-demo-radiance.jpg" width="896" height="1200" loading="lazy" alt="Demonstration bridal look: dewy skin prep and soft champagne finish" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              <div class="gallery-media aspect-[3/4] rounded-sm border border-light-outline-variant bg-soft-beige group-hover:border-champagne-gold transition-colors duration-state-change">
+                <img src="../assets/images/bridal-demo-radiance.jpg" width="896" height="1200" loading="lazy" alt="Demonstration bridal look: dewy skin prep and soft champagne finish" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
               </div>
-              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
-                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Luminous Bridal Radiance</span>
+              <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/70 w-full">
+                <span class="font-mono text-mono-md text-muted-taupe tabular-nums">11</span>
                 <span class="font-label text-label-sm uppercase tracking-widest text-muted-taupe shrink-0">Bridal · Demo</span>
               </div>
+              <h2 class="gallery-title font-headline text-title-lg font-medium text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Luminous Bridal Radiance</h2>
             </button>
             <a href="../05-book-appointment/BookAppointment.html?category=Bridal+%26+Occasion&amp;service=Pre-Bridal+Radiance+Ritual" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
           </figure>
 
-          <figure data-category="skin-beauty" data-title="Botanical Treatment Apothecary" data-category-label="Skin &amp; Beauty" data-book-category="Skin &amp; Beauty" data-book-service="Facial" data-description="Cold-pressed botanical elixirs and mineral clays custom-blended prior to each scalp and facial ritual." class="gallery-item lg:col-span-7 group flex flex-col gap-gutter-xs">
+          <figure data-plate="12" data-category="skin-beauty" data-title="Botanical Treatment Apothecary" data-category-label="Skin &amp; Beauty" data-book-category="Skin &amp; Beauty" data-book-service="Facial" data-description="Cold-pressed botanical elixirs and mineral clays custom-blended prior to each scalp and facial ritual." class="gallery-item group flex flex-col gap-gutter-xs">
             <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Botanical Treatment Apothecary in lightbox">
-              <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
-                <img src="../assets/images/botanical-apothecary.jpg" width="1200" height="896" loading="lazy" alt="Amber botanical serums and travertine treatment bowls" class="w-full h-full object-cover saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              <div class="gallery-media aspect-[16/10] rounded-sm border border-light-outline-variant bg-soft-beige group-hover:border-champagne-gold transition-colors duration-state-change">
+                <img src="../assets/images/botanical-apothecary.jpg" width="1200" height="896" loading="lazy" alt="Amber botanical serums and travertine treatment bowls" class="w-full h-full object-cover object-center saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
               </div>
-              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
-                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Botanical Treatment Apothecary</span>
+              <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/70 w-full">
+                <span class="font-mono text-mono-md text-muted-taupe tabular-nums">12</span>
                 <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Skin &amp; Beauty</span>
               </div>
+              <h2 class="gallery-title font-headline text-title-lg font-medium text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Botanical Treatment Apothecary</h2>
             </button>
             <a href="../05-book-appointment/BookAppointment.html?category=Skin+%26+Beauty&amp;service=Facial" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
           </figure>
 
-          <figure data-category="skin-beauty" data-title="Restorative Skin Ritual" data-category-label="Skin &amp; Beauty" data-book-category="Skin &amp; Beauty" data-book-service="Facial" data-description="Lymphatic facial sculpting paired with barrier-repair hydration for calm, luminous skin." class="gallery-item lg:col-span-6 group flex flex-col gap-gutter-xs">
+          <figure data-plate="13" data-category="skin-beauty" data-title="Restorative Skin Ritual" data-category-label="Skin &amp; Beauty" data-book-category="Skin &amp; Beauty" data-book-service="Facial" data-description="Lymphatic facial sculpting paired with barrier-repair hydration for calm, luminous skin." class="gallery-item group flex flex-col gap-gutter-xs">
             <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Restorative Skin Ritual in lightbox">
-              <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
-                <img src="../assets/images/skin-facial-ritual.jpg" width="896" height="1200" loading="lazy" alt="Glowing natural skin during luxury facial treatment" class="w-full h-full object-cover object-center saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              <div class="gallery-media aspect-[4/5] rounded-sm border border-light-outline-variant bg-soft-beige group-hover:border-champagne-gold transition-colors duration-state-change">
+                <img src="../assets/images/skin-facial-ritual.jpg" width="896" height="1200" loading="lazy" alt="Glowing natural skin during luxury facial treatment" class="w-full h-full object-cover object-center saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
               </div>
-              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
-                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Restorative Skin Ritual</span>
+              <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/70 w-full">
+                <span class="font-mono text-mono-md text-muted-taupe tabular-nums">13</span>
                 <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Skin &amp; Beauty</span>
               </div>
+              <h2 class="gallery-title font-headline text-title-lg font-medium text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Restorative Skin Ritual</h2>
             </button>
             <a href="../05-book-appointment/BookAppointment.html?category=Skin+%26+Beauty&amp;service=Facial" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
           </figure>
 
-          <figure data-category="mens-grooming" data-title="Tailored Cut &amp; Beard Sculpt" data-category-label="Men's Grooming" data-book-category="Grooming" data-book-service="Grooming Packages" data-description="Precision haircut combined with hot-towel beard sculpting and soothing botanical aftercare." class="gallery-item lg:col-span-6 group flex flex-col gap-gutter-xs">
+          <figure data-plate="14" data-category="mens-grooming" data-title="Tailored Cut &amp; Beard Sculpt" data-category-label="Men's Grooming" data-book-category="Grooming" data-book-service="Grooming Packages" data-description="Precision haircut combined with hot-towel beard sculpting and soothing botanical aftercare." class="gallery-item group flex flex-col gap-gutter-xs">
             <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Tailored Cut and Beard Sculpt in lightbox">
-              <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
-                <img src="../assets/images/grooming-beard-sculpt.jpg" width="896" height="1200" loading="lazy" alt="Refined men's haircut and tailored beard grooming" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              <div class="gallery-media aspect-[3/4] rounded-sm border border-light-outline-variant bg-soft-beige group-hover:border-champagne-gold transition-colors duration-state-change">
+                <img src="../assets/images/grooming-beard-sculpt.jpg" width="896" height="1200" loading="lazy" alt="Refined men's haircut and tailored beard grooming" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-[1.03]">
               </div>
-              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
-                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Tailored Cut &amp; Beard Sculpt</span>
+              <div class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/70 w-full">
+                <span class="font-mono text-mono-md text-muted-taupe tabular-nums">14</span>
                 <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Men's Grooming</span>
               </div>
+              <h2 class="gallery-title font-headline text-title-lg font-medium text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Tailored Cut &amp; Beard Sculpt</h2>
             </button>
             <a href="../05-book-appointment/BookAppointment.html?category=Grooming&amp;service=Grooming+Packages" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
           </figure>
@@ -485,6 +663,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       const pageShell = document.getElementById('page-shell');
+      const grid = document.getElementById('gallery-grid');
       const tabs = document.querySelectorAll('.gallery-tab');
       const items = Array.from(document.querySelectorAll('.gallery-item'));
       const countLabel = document.getElementById('gallery-count');
@@ -510,8 +689,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             const cats = (item.getAttribute('data-category') || '').split(/\s+/);
             const matches = filter === 'all' || cats.includes(filter);
             item.classList.toggle('hidden', !matches);
-            if (matches) visibleCount++;
+            if (matches) {
+              item.setAttribute('data-vis-idx', String(visibleCount));
+              visibleCount++;
+            } else {
+              item.removeAttribute('data-vis-idx');
+            }
           });
+
+          if (grid) {
+            grid.setAttribute('data-filter-mode', filter === 'all' ? 'all' : 'filtered');
+            grid.setAttribute('data-vis-count', String(visibleCount));
+          }
 
           if (countLabel) {
             countLabel.textContent = `${visibleCount} Curated ${visibleCount === 1 ? 'Work' : 'Works'}`;
