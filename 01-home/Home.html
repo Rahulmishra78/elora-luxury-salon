@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ÉLORA — Where Beauty Meets Artistry</title>
+  <meta name="description" content="ÉLORA Luxury Unisex Salon — Bespoke haircuts, dimensional colour, botanical skin rituals, grooming, and bridal styling.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F5F0E8',
+        'deep-espresso': '#29231F',
+        'champagne-gold': '#B99A70',
+        'soft-beige': '#E5D9C9',
+        'muted-taupe': '#74675B',
+        'pure-white': '#FFFFFF',
+        'accent': '#B99A70',
+        'success': '#2E5A3E',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#29231F',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#B99A70',
+        'light-on-secondary': '#29231F',
+        'light-surface': '#F5F0E8',
+        'light-on-surface': '#29231F',
+        'light-surface-container': '#E5D9C9',
+        'light-on-surface-container': '#29231F',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#29231F',
+        'light-surface-variant': '#E5D9C9',
+        'light-on-surface-variant': '#5C5248',
+        'light-outline': '#B99A70',
+        'light-outline-variant': '#D5C8B8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-xl': ['48px', { lineHeight: '54px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-xl-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-reveal': '500ms',
+        'drawer-slide': '300ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Lato:wght@300;400;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/elora.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-deep-espresso">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- SHARED HEADER -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../01-home/Home.html" class="font-display text-headline-md tracking-widest text-light-on-surface uppercase min-h-11 inline-flex items-center">
+          <span>ÉLORA</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="../01-home/Home.html" aria-current="page" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface border-b border-champagne-gold pb-1">Home</a>
+          <a href="../02-about/About.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">About</a>
+          <a href="../03-services/Services.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Services</a>
+          <a href="../04-gallery/Gallery.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Gallery</a>
+          <a href="../06-contact/Contact.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="../05-book-appointment/BookAppointment.html" class="hidden sm:inline-flex items-center justify-center min-h-11 bg-light-primary text-light-on-primary px-6 py-3 rounded-sm uppercase tracking-widest font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-muted-taupe">
+            Book Appointment
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-light-outline-variant text-light-on-surface transition-colors duration-state-change hover:border-light-primary">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" class="hidden lg:hidden bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-md">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
+          <a href="../01-home/Home.html" aria-current="page" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface border-l-2 border-champagne-gold pl-3">Home</a>
+          <a href="../02-about/About.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">About</a>
+          <a href="../03-services/Services.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Services</a>
+          <a href="../04-gallery/Gallery.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Gallery</a>
+          <a href="../06-contact/Contact.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Contact</a>
+          <a href="../05-book-appointment/BookAppointment.html" class="mt-2 min-h-12 inline-flex items-center justify-center bg-light-primary text-light-on-primary px-6 py-3.5 rounded-sm uppercase tracking-widest font-label text-label-lg">Book Appointment</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- HERO SECTION: Asymmetric Editorial Composition -->
+      <section class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-8 lg:py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-10 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md lg:gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-8 h-px bg-champagne-gold" aria-hidden="true"></span>
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+                THE ART OF PERSONAL BEAUTY
+              </span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-headline-xl lg:text-display-lg text-light-on-surface text-balance">
+              Discover the Art of Looking Your Best.
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              Experience exceptional hair, beauty and grooming services crafted around your individuality.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="../03-services/Services.html" class="min-h-12 inline-flex items-center justify-center bg-light-primary text-light-on-primary px-7 py-3.5 rounded-sm uppercase tracking-widest font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-muted-taupe">
+                Explore Our Services
+              </a>
+
+              <a href="../05-book-appointment/BookAppointment.html" class="min-h-12 inline-flex items-center justify-center bg-transparent text-light-primary border border-light-primary px-7 py-3.5 rounded-sm uppercase tracking-widest font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary hover:text-light-on-primary">
+                Book an Appointment
+              </a>
+            </div>
+
+            <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm max-w-md">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">EST. FOR YOUR BEAUTY</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Unisex Hair · Skin · Grooming · Bridal</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative p-2.5 sm:p-3 border border-champagne-gold rounded-sm bg-light-surface-card">
+              <div class="aspect-[4/5] lg:aspect-[5/6] lg:max-h-[480px] w-full overflow-hidden rounded-none bg-soft-beige">
+                <img src="../assets/images/hero-layered-blowout.jpg" width="896" height="1200" fetchpriority="high" alt="Editorial beauty portrait showcasing luminous layered hair styling at ÉLORA" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1 — BRAND INTRODUCTION -->
+      <section class="bg-soft-beige border-y border-light-outline-variant py-10 lg:py-14">
+        <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-10 items-center">
+            <div class="lg:col-span-5 order-2 lg:order-1">
+              <div class="aspect-[4/3] overflow-hidden rounded-sm border border-light-outline-variant bg-light-surface">
+                <img src="../assets/images/hero-wave-shaping.jpg" width="1200" height="896" loading="lazy" alt="Hairstylist hands carefully shaping glossy waves in warm natural light" class="w-full h-full object-cover">
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 order-1 lg:order-2 flex flex-col gap-gutter-md lg:pl-gutter-lg">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+                OUR PHILOSOPHY
+              </span>
+              <h2 class="font-headline text-headline-xl-mobile lg:text-headline-xl text-light-on-surface text-balance">
+                Beauty Is Personal. Your Experience Should Be Too.
+              </h2>
+              <p class="font-body text-body-md lg:text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                Visiting ÉLORA is never simply about a haircut or beauty treatment. It is an unhurried ritual where contemporary technique, calm architecture, and attentive personal care come together.
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+                Designed for discerning professionals and individuals who appreciate quiet refinement, every session begins with listening—so the final result feels unmistakably yours.
+              </p>
+              <div class="pt-gutter-xs">
+                <a href="../02-about/About.html" class="min-h-11 inline-flex items-center gap-2 font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold pb-1 hover:text-light-on-surface-variant transition-colors duration-state-change">
+                  <span>Discover Our Story</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 — SIGNATURE SERVICES -->
+      <section class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-10 lg:py-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-8 pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">CURATED DISCIPLINES</span>
+            <h2 class="font-headline text-headline-xl-mobile lg:text-headline-xl text-light-on-surface">
+              Signature Services
+            </h2>
+          </div>
+          <a href="../03-services/Services.html" class="min-h-11 inline-flex items-center gap-3 px-6 py-3 border border-light-primary rounded-sm font-label text-label-lg uppercase tracking-widest text-light-primary transition-colors duration-state-change hover:bg-light-primary hover:text-light-on-primary self-start md:self-auto">
+            <span>View Full Menu</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- 01 Hair Styling & Haircuts -->
+          <article class="lg:col-span-6 group flex flex-col h-full bg-light-surface-card border border-light-outline-variant rounded-sm overflow-hidden transition-colors duration-state-change hover:border-champagne-gold">
+            <a href="../03-services/Services.html#hair" class="aspect-[16/10] bg-soft-beige overflow-hidden block">
+              <img src="../assets/images/hair-styling-cut.jpg" width="896" height="1200" loading="lazy" alt="Hairstylist blow-drying and shaping glossy layered hair at ÉLORA" class="w-full h-full object-cover object-top transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+            </a>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">01</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums">From ₹1,200</span>
+                </div>
+                <a href="../03-services/Services.html#hair" class="inline-flex items-center justify-between gap-2 group-hover:text-light-primary transition-colors duration-state-change">
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Hair Styling &amp; Haircuts</h3>
+                  <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant group-hover:text-light-primary group-hover:translate-x-1 transition-all duration-state-change" aria-hidden="true">arrow_forward</span>
+                </a>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Architectural cuts, signature blow-dries, and restorative hair spa rituals tailored to your natural movement.
+                </p>
+              </div>
+              <div class="pt-gutter-xs border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                <a href="../03-services/Services.html#hair" class="min-h-11 inline-flex items-center font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Explore Services</a>
+                <a href="../05-book-appointment/BookAppointment.html?category=Hair" class="min-h-11 inline-flex items-center font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant transition-colors duration-state-change">Quick Book</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 Hair Colour & Treatments -->
+          <article class="lg:col-span-6 group flex flex-col h-full bg-light-surface-card border border-light-outline-variant rounded-sm overflow-hidden transition-colors duration-state-change hover:border-champagne-gold">
+            <a href="../03-services/Services.html#colour" class="aspect-[16/10] bg-soft-beige overflow-hidden block">
+              <img src="../assets/images/hair-colour-balayage.jpg" width="1200" height="896" loading="lazy" alt="Colourist hand-painting dimensional balayage highlights at ÉLORA" class="w-full h-full object-cover transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+            </a>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">02</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums">From ₹4,800</span>
+                </div>
+                <a href="../03-services/Services.html#colour" class="inline-flex items-center justify-between gap-2 group-hover:text-light-primary transition-colors duration-state-change">
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Hair Colour &amp; Treatments</h3>
+                  <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant group-hover:text-light-primary group-hover:translate-x-1 transition-all duration-state-change" aria-hidden="true">arrow_forward</span>
+                </a>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Seamless balayage, luminous global colour, keratin, and bond-protecting smoothing treatments.
+                </p>
+              </div>
+              <div class="pt-gutter-xs border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                <a href="../03-services/Services.html#colour" class="min-h-11 inline-flex items-center font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Explore Services</a>
+                <a href="../05-book-appointment/BookAppointment.html?category=Hair+Colour+%26+Treatments" class="min-h-11 inline-flex items-center font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant transition-colors duration-state-change">Quick Book</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 Skin & Beauty -->
+          <article class="lg:col-span-6 group flex flex-col h-full bg-light-surface-card border border-light-outline-variant rounded-sm overflow-hidden transition-colors duration-state-change hover:border-champagne-gold">
+            <a href="../03-services/Services.html#skin" class="aspect-[16/10] bg-soft-beige overflow-hidden block">
+              <img src="../assets/images/skin-facial-ritual.jpg" width="896" height="1200" loading="lazy" alt="Botanical facial massage treatment in serene ÉLORA spa suite" class="w-full h-full object-cover object-center transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+            </a>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">03</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums">From ₹400</span>
+                </div>
+                <a href="../03-services/Services.html#skin" class="inline-flex items-center justify-between gap-2 group-hover:text-light-primary transition-colors duration-state-change">
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Skin &amp; Beauty</h3>
+                  <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant group-hover:text-light-primary group-hover:translate-x-1 transition-all duration-state-change" aria-hidden="true">arrow_forward</span>
+                </a>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Results-driven facials, gentle cleanups, detan therapies, and precision waxing and threading.
+                </p>
+              </div>
+              <div class="pt-gutter-xs border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                <a href="../03-services/Services.html#skin" class="min-h-11 inline-flex items-center font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Explore Services</a>
+                <a href="../05-book-appointment/BookAppointment.html?category=Skin+%26+Beauty" class="min-h-11 inline-flex items-center font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant transition-colors duration-state-change">Quick Book</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 Grooming & Self Care -->
+          <article class="lg:col-span-6 group flex flex-col h-full bg-light-surface-card border border-light-outline-variant rounded-sm overflow-hidden transition-colors duration-state-change hover:border-champagne-gold">
+            <a href="../03-services/Services.html#grooming" class="aspect-[16/10] bg-soft-beige overflow-hidden block">
+              <img src="../assets/images/grooming-beard-sculpt.jpg" width="896" height="1200" loading="lazy" alt="Barber precision-styling a tailored beard and haircut at ÉLORA" class="w-full h-full object-cover object-top transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+            </a>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">04</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums">From ₹650</span>
+                </div>
+                <a href="../03-services/Services.html#grooming" class="inline-flex items-center justify-between gap-2 group-hover:text-light-primary transition-colors duration-state-change">
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Grooming &amp; Self Care</h3>
+                  <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant group-hover:text-light-primary group-hover:translate-x-1 transition-all duration-state-change" aria-hidden="true">arrow_forward</span>
+                </a>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Bespoke beard sculpting, precision trims, relaxing head massages, and curated grooming packages.
+                </p>
+              </div>
+              <div class="pt-gutter-xs border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                <a href="../03-services/Services.html#grooming" class="min-h-11 inline-flex items-center font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Explore Services</a>
+                <a href="../05-book-appointment/BookAppointment.html?category=Grooming" class="min-h-11 inline-flex items-center font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant transition-colors duration-state-change">Quick Book</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bridal & Occasion Strip + Illustrative Rate Note -->
+        <div class="mt-gutter-lg p-gutter-lg bg-soft-beige border border-light-outline-variant rounded-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">05 · BRIDAL &amp; OCCASION · FROM ₹4,500</span>
+            <p class="font-body text-body-md text-light-on-surface">Private suite trials, sculpted updos, and pre-event skin preparation. <span class="text-light-on-surface-variant text-body-sm">(Rates are illustrative placeholders.)</span></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+            <a href="../03-services/Services.html#bridal" class="min-h-11 inline-flex items-center font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant hover:text-light-primary">View Bridal Menu</a>
+            <a href="../05-book-appointment/BookAppointment.html?category=Bridal+%26+Occasion" class="min-h-11 inline-flex items-center px-5 py-2.5 bg-light-primary text-light-on-primary rounded-sm font-label text-label-sm uppercase tracking-widest hover:bg-muted-taupe transition-colors duration-state-change">Book Bridal Trial</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 — GALLERY PREVIEW (Moved higher for earlier editorial discovery) -->
+      <section class="bg-soft-beige border-y border-light-outline-variant py-10 lg:py-14">
+        <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">EDITORIAL PORTFOLIO</span>
+              <h2 class="font-headline text-headline-xl-mobile lg:text-headline-xl text-light-on-surface">
+                A Study in Craft &amp; Form
+              </h2>
+            </div>
+            <a href="../04-gallery/Gallery.html" class="min-h-11 inline-flex items-center justify-center bg-transparent text-light-primary border border-light-primary px-7 py-3.5 rounded-sm uppercase tracking-widest font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary hover:text-light-on-primary self-start md:self-auto">
+              View Our Gallery
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-stretch">
+            <div class="md:col-span-5 aspect-[4/5] max-h-[420px] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-light-surface">
+              <img src="../assets/images/bridal-chignon.jpg" width="896" height="1200" loading="lazy" alt="Modern sculptural chignon updo crafted at ÉLORA" class="w-full h-full object-cover object-top">
+            </div>
+            <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md lg:gap-gutter-lg">
+              <div class="aspect-[4/5] max-h-[420px] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-light-surface">
+                <img src="../assets/images/mens-taper-cut.jpg" width="896" height="1200" loading="lazy" alt="Classic textured men's taper haircut" class="w-full h-full object-cover object-top">
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-1 gap-gutter-md lg:gap-gutter-lg">
+                <div class="aspect-[4/3] overflow-hidden rounded-sm border border-light-outline-variant bg-light-surface">
+                  <img src="../assets/images/espresso-mirror-gloss.jpg" width="1024" height="1024" loading="lazy" alt="Mirror-shine chocolate brunette hair gloss" class="w-full h-full object-cover">
+                </div>
+                <div class="aspect-[4/3] overflow-hidden rounded-sm border border-light-outline-variant bg-light-surface">
+                  <img src="../assets/images/botanical-apothecary.jpg" width="1200" height="896" loading="lazy" alt="Botanical hair serums and stone treatment bowls" class="w-full h-full object-cover">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4 — THE ÉLORA EXPERIENCE & FOUR PILLARS -->
+      <section class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-10 lg:py-14 flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">THE ATMOSPHERE &amp; STANDARD</span>
+            <h2 class="font-headline text-headline-xl-mobile lg:text-headline-xl text-light-on-surface text-balance">
+              More Than a Salon. An Experience.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Warm travertine surfaces, diffused daylight, and private styling stations create a sanctuary where you can step away from the pace of the city and focus entirely on yourself.
+            </p>
+          </div>
+        </div>
+
+        <div class="aspect-[16/9] max-h-[380px] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+          <img src="../assets/images/salon-interior-main.jpg" width="1200" height="896" loading="lazy" alt="Wide architectural view of ÉLORA luxury salon interior with warm ivory walls and arched brass mirrors" class="w-full h-full object-cover">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg border-t border-light-outline-variant pt-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md text-champagne-gold" aria-hidden="true">workspace_premium</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Experienced Professionals</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Senior stylists, colourists, and aestheticians trained in contemporary international techniques.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md text-champagne-gold" aria-hidden="true">forum</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Personalized Consultation</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Every service begins with a thoughtful dialogue on texture, proportions, and maintenance.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md text-champagne-gold" aria-hidden="true">spa</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Premium Products</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Salon-grade botanical and dermatologically tested formulations chosen for lasting hair and skin health.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md text-champagne-gold" aria-hidden="true">auto_awesome</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Attention to Detail</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              From water temperature to finishing polish, no detail of your visit is ever rushed or overlooked.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 — GOOGLE REVIEWS INTEGRATION PLACEHOLDER -->
+      <section class="bg-soft-beige border-t border-light-outline-variant py-10 lg:py-14">
+        <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg">
+            <div>
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">CLIENT REFLECTIONS · GOOGLE REVIEWS</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mt-1">
+                Verified Guest Reviews
+              </h2>
+            </div>
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 border border-champagne-gold bg-light-surface rounded-sm font-label text-label-sm uppercase tracking-widest text-light-on-surface self-start md:self-auto">
+              <span class="material-symbols-outlined text-body-sm text-champagne-gold" aria-hidden="true">sync</span>
+              Google Reviews Integration Placeholder
+            </span>
+          </div>
+
+          <div class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-2xl">
+                This section is reserved for live verified client reviews pulled from ÉLORA's Google Business Profile once connected. No sample testimonials or fabricated ratings are displayed.
+              </p>
+              <a href="../05-book-appointment/BookAppointment.html" class="min-h-11 shrink-0 inline-flex items-center justify-center bg-light-primary text-light-on-primary px-6 py-3 rounded-sm uppercase tracking-widest font-label text-label-sm hover:bg-muted-taupe transition-colors duration-state-change">
+                Book Your Experience
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+              <div class="border border-dashed border-light-outline-variant bg-light-surface rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <span class="font-mono text-mono-md text-light-on-surface-variant">GOOGLE REVIEW SLOT 01</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Awaiting verified Google Business Profile feed connection.</p>
+                <span class="font-label text-label-sm uppercase tracking-widest text-muted-taupe">Pending Owner Verification</span>
+              </div>
+              <div class="border border-dashed border-light-outline-variant bg-light-surface rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <span class="font-mono text-mono-md text-light-on-surface-variant">GOOGLE REVIEW SLOT 02</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Awaiting verified Google Business Profile feed connection.</p>
+                <span class="font-label text-label-sm uppercase tracking-widest text-muted-taupe">Pending Owner Verification</span>
+              </div>
+              <div class="border border-dashed border-light-outline-variant bg-light-surface rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <span class="font-mono text-mono-md text-light-on-surface-variant">GOOGLE REVIEW SLOT 03</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Awaiting verified Google Business Profile feed connection.</p>
+                <span class="font-label text-label-sm uppercase tracking-widest text-muted-taupe">Pending Owner Verification</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6 — FINAL BOOKING CTA -->
+      <section class="bg-deep-espresso text-warm-ivory py-10 lg:py-14 border-t border-champagne-gold">
+        <div class="max-w-4xl mx-auto px-page-margin lg:px-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <span class="font-label text-label-sm uppercase tracking-widest text-champagne-gold">
+            RESERVATIONS
+          </span>
+          <h2 class="font-headline text-headline-xl-mobile lg:text-headline-xl text-warm-ivory text-balance">
+            Your Next Great Look Starts Here.
+          </h2>
+          <p class="font-body text-body-lg text-soft-beige max-w-prose text-pretty">
+            Reserve your time at ÉLORA and experience beauty with a personal touch.
+          </p>
+          <a href="../05-book-appointment/BookAppointment.html" class="mt-gutter-xs min-h-12 inline-flex items-center justify-center bg-warm-ivory text-deep-espresso px-9 py-4 rounded-sm uppercase tracking-widest font-label text-label-lg transition-colors duration-state-change hover:bg-soft-beige">
+            Book Your Appointment
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <footer class="bg-deep-espresso text-warm-ivory border-t border-muted-taupe">
+      <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-10 lg:py-14">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-10 border-b border-muted-taupe">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <span class="font-display text-headline-md tracking-widest uppercase text-warm-ivory">ÉLORA</span>
+            <p class="font-body text-body-md text-soft-beige max-w-xs">
+              Where Beauty Meets Artistry. Your Style. Our Artistry. An Experience Beyond Ordinary.
+            </p>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-champagne-gold mb-1">Navigate</span>
+            <a href="../01-home/Home.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Home</a>
+            <a href="../02-about/About.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">About ÉLORA</a>
+            <a href="../03-services/Services.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Services</a>
+            <a href="../04-gallery/Gallery.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Gallery</a>
+            <a href="../05-book-appointment/BookAppointment.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Book Appointment</a>
+            <a href="../06-contact/Contact.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Contact</a>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-champagne-gold mb-1">Services</span>
+            <a href="../03-services/Services.html#hair" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Hair Styling &amp; Haircuts</a>
+            <a href="../03-services/Services.html#colour" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Hair Colour &amp; Treatments</a>
+            <a href="../03-services/Services.html#skin" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Skin &amp; Beauty</a>
+            <a href="../03-services/Services.html#grooming" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Grooming &amp; Self Care</a>
+            <a href="../03-services/Services.html#bridal" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Bridal &amp; Occasion</a>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-champagne-gold mb-1">Visit &amp; Hours</span>
+            <p data-elora-address class="font-body text-body-sm text-soft-beige">[Salon Address Placeholder — Pending Verification]</p>
+            <p data-elora-hours-compact class="font-body text-body-sm text-soft-beige">Tue – Sun: 10:00 AM – 8:30 PM (Mon Closed)</p>
+            <p class="font-body text-body-sm text-soft-beige">Phone: <span data-elora-phone-text>+91 98XXX XXXXX (Placeholder)</span></p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+              <a data-elora-whatsapp-link class="font-label text-label-sm uppercase tracking-widest text-champagne-gold border-b border-champagne-gold pb-0.5 hover:text-warm-ivory">WhatsApp</a>
+              <span data-elora-social data-elora-social-context="footer"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-soft-beige">
+          <p class="font-body text-body-sm">© 2026 ÉLORA Luxury Unisex Salon. Brand showcase.</p>
+          <p class="font-body text-body-sm">All rates and contact details are illustrative placeholders.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../assets/js/salon-config.js"></script>
+</body>
+</html>
