@@ -1,0 +1,50 @@
+/* ÉLORA — Shared Editorial Luxury Layout & Responsive Utilities */
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}
+
+/* Offset anchor jumps beneath sticky 80px header */
+section[id],
+[id^="hair"],
+[id^="colour"],
+[id^="skin"],
+[id^="grooming"],
+[id^="bridal"] {
+  scroll-margin-top: 96px;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Consistent accessible focus outline across interactive controls */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #B99A70;
+  outline-offset: 2px;
+}
+
+/* Smooth horizontal category strip on narrow mobile without breaking page layout */
+.elora-scroll-tabs {
+  scrollbar-width: thin;
+  scrollbar-color: #D5C8B8 transparent;
+}
