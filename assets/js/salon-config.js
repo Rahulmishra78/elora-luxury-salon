@@ -17,7 +17,8 @@
     phoneDisplay: '+91 98XXX XXXXX (Placeholder)',
     phoneShortDisplay: '+91 98XXX XXXXX',
     phoneHref: '', // Set to 'tel:+91XXXXXXXXXX' once verified phone number is provided
-    whatsappNumber: '', // Set digits e.g. '9198XXXXXXXX' once verified WhatsApp Business number is provided
+    whatsappNumber: '916378253849',
+    whatsappDefaultMessage: 'Hi ÉLORA, I would like to book a slot for me. Please share the available appointment timings.',
     conciergeEmail: '', // Set verified email e.g. 'concierge@yourdomain.com' when live
     conciergeEmailPlaceholder: 'Email pending owner verification',
 
@@ -286,11 +287,13 @@
     document.querySelectorAll('[data-elora-whatsapp-link]').forEach((el) => {
       if (ELORA_CONFIG.whatsappNumber) {
         const customText = el.getAttribute('data-elora-whatsapp-text');
-        const query = customText ? '?text=' + encodeURIComponent(customText) : '';
+        const message = customText || ELORA_CONFIG.whatsappDefaultMessage;
+        const query = message ? '?text=' + encodeURIComponent(message) : '';
         el.href = 'https://wa.me/' + ELORA_CONFIG.whatsappNumber + query;
         el.target = '_blank';
         el.rel = 'noopener noreferrer';
         el.removeAttribute('aria-disabled');
+        el.removeAttribute('title');
       } else {
         el.removeAttribute('href');
         el.removeAttribute('target');
@@ -348,14 +351,57 @@
     });
   }
 
+  function buildWhatsAppBookingUrl(message) {
+    const number = String(ELORA_CONFIG.whatsappNumber || '').replace(/[^\d]/g, '');
+    const text = message || ELORA_CONFIG.whatsappDefaultMessage || '';
+    return 'https://wa.me/' + number + (text ? '?text=' + encodeURIComponent(text) : '');
+  }
+
+  function initFloatingWhatsApp() {
+    if (!ELORA_CONFIG.whatsappNumber || document.getElementById('elora-whatsapp-floating')) return;
+
+    const dock = document.createElement('div');
+    dock.id = 'elora-whatsapp-floating';
+    dock.className = 'elora-wa-dock';
+    dock.setAttribute('role', 'region');
+    dock.setAttribute('aria-label', 'WhatsApp appointment booking');
+
+    const link = document.createElement('a');
+    link.id = 'elora-whatsapp-cta';
+    link.className = 'elora-wa-trigger';
+    link.href = buildWhatsAppBookingUrl(ELORA_CONFIG.whatsappDefaultMessage);
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute(
+      'aria-label',
+      'Book a slot with ÉLORA on WhatsApp (opens WhatsApp with pre-filled booking message)'
+    );
+
+    link.innerHTML =
+      '<span class="elora-wa-icon" aria-hidden="true">' +
+      '<svg class="elora-wa-svg" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">' +
+      '<path fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" d="M10.03 24.09L5.70 25.80L6.93 20.52A10.5 10.5 0 1 1 10.03 24.09Z"/>' +
+      '<path fill="#FFFFFF" d="M12.3 10.2c-.3 0-.65.1-.95.42-.3.32-1.15 1.12-1.15 2.72s1.18 3.15 1.35 3.37c.16.22 2.3 3.66 5.66 4.98 2.8 1.1 3.37.88 3.98.82.61-.06 1.96-.8 2.24-1.57.28-.78.28-1.44.2-1.58-.08-.14-.3-.22-.64-.39-.34-.17-1.98-.98-2.29-1.09-.3-.11-.53-.17-.75.17-.22.34-.86 1.09-1.06 1.31-.2.22-.39.25-.72.08-.34-.17-1.42-.52-2.7-1.67-1-.89-1.67-1.99-1.87-2.32-.2-.34-.02-.52.15-.69.15-.15.34-.39.5-.59.17-.2.22-.33.34-.56.11-.22.05-.42-.03-.59-.08-.17-.75-1.82-1.03-2.49-.27-.64-.54-.55-.75-.56z"/>' +
+      '</svg>' +
+      '</span>' +
+      '<span class="elora-wa-btn">Book a Slot</span>';
+
+    dock.appendChild(link);
+
+    const mountRoot = document.getElementById('page-shell') || document.body;
+    mountRoot.appendChild(dock);
+  }
+
   global.ELORA_CONFIG = ELORA_CONFIG;
   global.ELORA_SHARED = {
     formatINR,
     findService,
+    buildWhatsAppBookingUrl,
     initNavigation,
     initPageTransitions,
     initImageReveals,
-    hydrateBusinessInfo
+    hydrateBusinessInfo,
+    initFloatingWhatsApp
   };
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -363,5 +409,6 @@
     initPageTransitions();
     initImageReveals();
     hydrateBusinessInfo();
+    initFloatingWhatsApp();
   });
 })(window);
