@@ -1,0 +1,254 @@
+(function (global) {
+  'use strict';
+
+  const ELORA_CONFIG = {
+    brandName: 'ÉLORA',
+    tagline: 'Where Beauty Meets Artistry. Your Style. Our Artistry. An Experience Beyond Ordinary.',
+
+    // Centralized Business Information — replace placeholder values once verified owner details are provided
+    addressDisplay: '[Salon Address Placeholder — Pending Verification]',
+    verifiedAddressQuery: '', // Set to verified street address (e.g., '14th Road, Bandra West, Mumbai 400050') to enable Google Maps embed & links
+    hoursDisplay: 'Tue – Sun: 10:00 AM – 8:30 PM',
+    hoursCompact: 'Tue – Sun: 10:00 AM – 8:30 PM (Mon Closed)',
+    closedDayNote: 'Monday: Closed for team training',
+    closingTimeLabel: '8:30 PM',
+    closingTimeMinutes: 20 * 60 + 30, // 1230 minutes (8:30 PM)
+
+    phoneDisplay: '+91 98XXX XXXXX (Placeholder)',
+    phoneShortDisplay: '+91 98XXX XXXXX',
+    phoneHref: '', // Set to 'tel:+91XXXXXXXXXX' once verified phone number is provided
+    whatsappNumber: '', // Set digits e.g. '9198XXXXXXXX' once verified WhatsApp Business number is provided
+    conciergeEmail: '', // Set verified email e.g. 'concierge@yourdomain.com' when live
+    conciergeEmailPlaceholder: 'Email pending owner verification',
+
+    instagramUrl: '', // Set verified Instagram URL when available
+    pinterestUrl: '', // Set verified Pinterest URL when available
+    googleReviewsUrl: '', // Set Google Business Profile reviews URL when connected
+    formEndpoint: '', // Set Formspree/API endpoint when live backend is connected
+
+    timeWindows: [
+      { label: 'Morning (10:00 AM – 12:00 PM)', startMinutes: 10 * 60, endMinutes: 12 * 60 },
+      { label: 'Midday (12:00 PM – 3:00 PM)', startMinutes: 12 * 60, endMinutes: 15 * 60 },
+      { label: 'Afternoon (3:00 PM – 6:00 PM)', startMinutes: 15 * 60, endMinutes: 18 * 60 },
+      { label: 'Evening (6:00 PM – 8:00 PM)', startMinutes: 18 * 60, endMinutes: 20 * 60 }
+    ],
+
+    servicesCatalog: {
+      'Hair': [
+        { name: "Women's Haircut", duration: 60, price: 2200, startsAt: true },
+        { name: "Men's Haircut", duration: 45, price: 1400, startsAt: false },
+        { name: 'Hair Styling', duration: 60, price: 2500, startsAt: true },
+        { name: 'Hair Wash & Blow Dry', duration: 40, price: 1200, startsAt: false },
+        { name: 'Hair Spa', duration: 75, price: 3200, startsAt: false }
+      ],
+      'Hair Colour & Treatments': [
+        { name: 'Global Hair Colour', duration: 120, price: 4800, startsAt: true },
+        { name: 'Highlights', duration: 150, price: 5800, startsAt: true },
+        { name: 'Balayage', duration: 180, price: 7500, startsAt: true },
+        { name: 'Keratin Treatment', duration: 150, price: 6800, startsAt: true },
+        { name: 'Smoothening', duration: 165, price: 6200, startsAt: true }
+      ],
+      'Skin & Beauty': [
+        { name: 'Facial', duration: 60, price: 3500, startsAt: false },
+        { name: 'Cleanup', duration: 40, price: 1800, startsAt: false },
+        { name: 'Detan', duration: 35, price: 1500, startsAt: false },
+        { name: 'Waxing', duration: 45, price: 1600, startsAt: true },
+        { name: 'Threading', duration: 20, price: 400, startsAt: false }
+      ],
+      'Grooming': [
+        { name: 'Beard Styling', duration: 35, price: 950, startsAt: false },
+        { name: 'Beard Trim', duration: 25, price: 650, startsAt: false },
+        { name: 'Head Massage', duration: 35, price: 1200, startsAt: false },
+        { name: 'Grooming Packages', duration: 90, price: 3600, startsAt: false }
+      ],
+      'Bridal & Occasion': [
+        { name: 'Bridal Hair & Draping Trial', duration: 90, price: 4500, startsAt: true },
+        { name: 'Signature Bridal Hair Styling', duration: 120, price: 8500, startsAt: true },
+        { name: 'Pre-Bridal Radiance Ritual', duration: 90, price: 6000, startsAt: true }
+      ]
+    },
+
+    stylistPlaceholders: [
+      { id: 'artist-1', label: 'Senior Hairstylist & Creative Director (Placeholder)' },
+      { id: 'artist-2', label: 'Lead Dimensional Colourist (Placeholder)' },
+      { id: 'artist-3', label: 'Senior Skin & Facial Specialist (Placeholder)' },
+      { id: 'artist-4', label: 'Bridal & Grooming Specialist (Placeholder)' }
+    ]
+  };
+
+  function formatINR(amount) {
+    return '₹' + Number(amount).toLocaleString('en-IN');
+  }
+
+  function findService(serviceName) {
+    for (const [category, items] of Object.entries(ELORA_CONFIG.servicesCatalog)) {
+      const match = items.find((item) => item.name === serviceName);
+      if (match) return { category, ...match };
+    }
+    return null;
+  }
+
+  function initNavigation() {
+    const header = document.querySelector('header');
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    if (!menuBtn || !drawer) return;
+
+    function setDrawerOpen(isOpen) {
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      const icon = menuBtn.querySelector('.material-symbols-outlined');
+      if (icon) icon.textContent = isOpen ? 'close' : 'menu';
+      drawer.classList.toggle('hidden', !isOpen);
+    }
+
+    menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      setDrawerOpen(!expanded);
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setDrawerOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setDrawerOpen(false);
+        menuBtn.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (
+        menuBtn.getAttribute('aria-expanded') === 'true' &&
+        header &&
+        !header.contains(e.target)
+      ) {
+        setDrawerOpen(false);
+      }
+    });
+  }
+
+  function hydrateBusinessInfo() {
+    document.querySelectorAll('[data-elora-address]').forEach((el) => {
+      el.textContent = ELORA_CONFIG.addressDisplay;
+    });
+
+    document.querySelectorAll('[data-elora-hours]').forEach((el) => {
+      el.textContent = ELORA_CONFIG.hoursDisplay;
+    });
+
+    document.querySelectorAll('[data-elora-hours-compact]').forEach((el) => {
+      el.textContent = ELORA_CONFIG.hoursCompact;
+    });
+
+    document.querySelectorAll('[data-elora-hours-closed]').forEach((el) => {
+      el.textContent = ELORA_CONFIG.closedDayNote;
+    });
+
+    document.querySelectorAll('[data-elora-phone-text]').forEach((el) => {
+      el.textContent = ELORA_CONFIG.phoneDisplay;
+    });
+
+    document.querySelectorAll('[data-elora-phone-link]').forEach((el) => {
+      if (ELORA_CONFIG.phoneHref) {
+        el.href = ELORA_CONFIG.phoneHref;
+        el.textContent = ELORA_CONFIG.phoneShortDisplay;
+        el.removeAttribute('aria-disabled');
+      } else {
+        el.removeAttribute('href');
+        el.setAttribute('aria-disabled', 'true');
+        el.textContent = ELORA_CONFIG.phoneDisplay;
+      }
+    });
+
+    document.querySelectorAll('[data-elora-email-link]').forEach((el) => {
+      if (ELORA_CONFIG.conciergeEmail) {
+        el.href = 'mailto:' + ELORA_CONFIG.conciergeEmail;
+        el.textContent = ELORA_CONFIG.conciergeEmail;
+        el.removeAttribute('aria-disabled');
+      } else {
+        el.removeAttribute('href');
+        el.setAttribute('aria-disabled', 'true');
+        el.textContent = '[' + ELORA_CONFIG.conciergeEmailPlaceholder + ']';
+      }
+    });
+
+    document.querySelectorAll('[data-elora-whatsapp-link]').forEach((el) => {
+      if (ELORA_CONFIG.whatsappNumber) {
+        const customText = el.getAttribute('data-elora-whatsapp-text');
+        const query = customText ? '?text=' + encodeURIComponent(customText) : '';
+        el.href = 'https://wa.me/' + ELORA_CONFIG.whatsappNumber + query;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+        el.removeAttribute('aria-disabled');
+      } else {
+        el.removeAttribute('href');
+        el.removeAttribute('target');
+        el.removeAttribute('rel');
+        el.setAttribute('aria-disabled', 'true');
+        el.title = 'Configure verified WhatsApp number in assets/js/salon-config.js';
+      }
+    });
+
+    document.querySelectorAll('[data-elora-maps-link]').forEach((el) => {
+      const mode = el.getAttribute('data-elora-maps-mode') || 'search';
+      if (ELORA_CONFIG.verifiedAddressQuery) {
+        const q = encodeURIComponent(ELORA_CONFIG.verifiedAddressQuery);
+        el.href = mode === 'dir'
+          ? 'https://www.google.com/maps/dir/?api=1&destination=' + q
+          : 'https://www.google.com/maps/search/?api=1&query=' + q;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+        el.removeAttribute('aria-disabled');
+      } else {
+        el.removeAttribute('href');
+        el.removeAttribute('target');
+        el.removeAttribute('rel');
+        el.setAttribute('aria-disabled', 'true');
+        const label = el.querySelector('[data-elora-maps-label]');
+        if (label) {
+          label.textContent = 'Google Maps (Address Pending)';
+        }
+      }
+    });
+
+    document.querySelectorAll('[data-elora-social]').forEach((container) => {
+      const hasIg = Boolean(ELORA_CONFIG.instagramUrl);
+      const hasPin = Boolean(ELORA_CONFIG.pinterestUrl);
+      const isFooter = container.getAttribute('data-elora-social-context') === 'footer';
+
+      if (!hasIg && !hasPin) {
+        container.innerHTML = isFooter
+          ? '<span class="font-body text-body-sm text-soft-beige/80">Social profiles: Pending verified handles</span>'
+          : '<span class="font-body text-body-sm text-light-on-surface-variant">Instagram &amp; Pinterest: Pending verified salon URLs</span>';
+        return;
+      }
+
+      const links = [];
+      const cls = isFooter
+        ? 'font-label text-label-sm uppercase tracking-widest text-soft-beige hover:text-warm-ivory'
+        : 'font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+      if (hasIg) {
+        links.push(`<a href="${ELORA_CONFIG.instagramUrl}" target="_blank" rel="noopener noreferrer" class="${cls}">Instagram</a>`);
+      }
+      if (hasPin) {
+        links.push(`<a href="${ELORA_CONFIG.pinterestUrl}" target="_blank" rel="noopener noreferrer" class="${cls}">Pinterest</a>`);
+      }
+      container.innerHTML = links.join('');
+    });
+  }
+
+  global.ELORA_CONFIG = ELORA_CONFIG;
+  global.ELORA_SHARED = {
+    formatINR,
+    findService,
+    initNavigation,
+    hydrateBusinessInfo
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initNavigation();
+    hydrateBusinessInfo();
+  });
+})(window);
