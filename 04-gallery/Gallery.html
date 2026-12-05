@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — ÉLORA Luxury Unisex Salon</title>
+  <meta name="description" content="Explore the ÉLORA portfolio — hair styling, dimensional balayage colour, skin rituals, bridal looks, men's grooming, and studio interiors.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F5F0E8',
+        'deep-espresso': '#29231F',
+        'champagne-gold': '#B99A70',
+        'soft-beige': '#E5D9C9',
+        'muted-taupe': '#74675B',
+        'pure-white': '#FFFFFF',
+        'accent': '#B99A70',
+        'success': '#2E5A3E',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#29231F',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#B99A70',
+        'light-on-secondary': '#29231F',
+        'light-surface': '#F5F0E8',
+        'light-on-surface': '#29231F',
+        'light-surface-container': '#E5D9C9',
+        'light-on-surface-container': '#29231F',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#29231F',
+        'light-surface-variant': '#E5D9C9',
+        'light-on-surface-variant': '#5C5248',
+        'light-outline': '#B99A70',
+        'light-outline-variant': '#D5C8B8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-xl': ['48px', { lineHeight: '54px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-xl-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-reveal': '500ms',
+        'drawer-slide': '300ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Lato:wght@300;400;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/elora.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-deep-espresso">
+  <div id="page-shell" class="min-h-screen flex flex-col">
+
+    <!-- SHARED HEADER -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../01-home/Home.html" class="font-display text-headline-md tracking-widest text-light-on-surface uppercase min-h-11 inline-flex items-center">
+          <span>ÉLORA</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="../01-home/Home.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Home</a>
+          <a href="../02-about/About.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">About</a>
+          <a href="../03-services/Services.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Services</a>
+          <a href="../04-gallery/Gallery.html" aria-current="page" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface border-b border-champagne-gold pb-1">Gallery</a>
+          <a href="../06-contact/Contact.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="../05-book-appointment/BookAppointment.html" class="hidden sm:inline-flex items-center justify-center min-h-11 bg-light-primary text-light-on-primary px-6 py-3 rounded-sm uppercase tracking-widest font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-muted-taupe">
+            Book Appointment
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-light-outline-variant text-light-on-surface transition-colors duration-state-change hover:border-light-primary">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" class="hidden lg:hidden bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-md">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
+          <a href="../01-home/Home.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Home</a>
+          <a href="../02-about/About.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">About</a>
+          <a href="../03-services/Services.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Services</a>
+          <a href="../04-gallery/Gallery.html" aria-current="page" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface border-l-2 border-champagne-gold pl-3">Gallery</a>
+          <a href="../06-contact/Contact.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Contact</a>
+          <a href="../05-book-appointment/BookAppointment.html" class="mt-2 min-h-12 inline-flex items-center justify-center bg-light-primary text-light-on-primary px-6 py-3.5 rounded-sm uppercase tracking-widest font-label text-label-lg">Book Appointment</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- GALLERY HERO -->
+      <section class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl pt-section-sm lg:pt-section-lg pb-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-xl border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-md max-w-2xl">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+              EDITORIAL PORTFOLIO
+            </span>
+            <h1 class="font-display text-display-lg-mobile md:text-headline-xl lg:text-display-lg text-light-on-surface text-balance">
+              Every Look Tells a Story.
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              A collection of artistry, transformation and individual expression. Looks marked <span class="italic">Demo Look</span> are editable demonstration placeholders until verified salon photography is uploaded.
+            </p>
+          </div>
+          <span id="gallery-count" aria-live="polite" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums shrink-0">
+            14 Curated Works
+          </span>
+        </div>
+
+        <!-- CATEGORY FILTERS -->
+        <div class="pt-gutter-lg">
+          <div role="tablist" aria-label="Gallery categories" class="flex flex-wrap items-center gap-x-gutter-lg gap-y-2 border-b border-light-outline-variant">
+            <button role="tab" type="button" data-filter="all" aria-selected="true" class="gallery-tab min-h-11 px-1 pb-gutter-sm border-b-2 border-champagne-gold text-light-on-surface uppercase tracking-widest font-label text-label-sm sm:text-label-lg transition-colors duration-state-change">All</button>
+            <button role="tab" type="button" data-filter="hair-styling" aria-selected="false" class="gallery-tab min-h-11 px-1 pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface hover:border-light-outline-variant uppercase tracking-widest font-label text-label-sm sm:text-label-lg transition-colors duration-state-change">Hair Styling</button>
+            <button role="tab" type="button" data-filter="hair-colour" aria-selected="false" class="gallery-tab min-h-11 px-1 pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface hover:border-light-outline-variant uppercase tracking-widest font-label text-label-sm sm:text-label-lg transition-colors duration-state-change">Hair Colour</button>
+            <button role="tab" type="button" data-filter="skin-beauty" aria-selected="false" class="gallery-tab min-h-11 px-1 pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface hover:border-light-outline-variant uppercase tracking-widest font-label text-label-sm sm:text-label-lg transition-colors duration-state-change">Skin &amp; Beauty</button>
+            <button role="tab" type="button" data-filter="bridal" aria-selected="false" class="gallery-tab min-h-11 px-1 pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface hover:border-light-outline-variant uppercase tracking-widest font-label text-label-sm sm:text-label-lg transition-colors duration-state-change">Bridal</button>
+            <button role="tab" type="button" data-filter="mens-grooming" aria-selected="false" class="gallery-tab min-h-11 px-1 pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface hover:border-light-outline-variant uppercase tracking-widest font-label text-label-sm sm:text-label-lg transition-colors duration-state-change">Men's Grooming</button>
+            <button role="tab" type="button" data-filter="interiors" aria-selected="false" class="gallery-tab min-h-11 px-1 pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface hover:border-light-outline-variant uppercase tracking-widest font-label text-label-sm sm:text-label-lg transition-colors duration-state-change">Salon Interiors</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASYMMETRIC PORTFOLIO GRID (14 Unique Photographs — Zero Duplicates) -->
+      <section class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl pb-section-sm lg:pb-section-lg">
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
+
+          <figure data-category="hair-styling" data-title="Luminous Layered Blowout" data-category-label="Hair Styling" data-book-category="Hair" data-book-service="Hair Wash &amp; Blow Dry" data-description="Softly graduated layers finished with a tension-set round-brush blowout for natural movement and mirror-like shine." class="gallery-item lg:col-span-5 group flex flex-col gap-gutter-xs">
+            <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Luminous Layered Blowout in lightbox">
+              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+                <img src="../assets/images/hero-layered-blowout.jpg" width="896" height="1200" loading="eager" alt="Softly layered luminous dark hair campaign portrait" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
+                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Luminous Layered Blowout</span>
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Hair Styling</span>
+              </div>
+            </button>
+            <a href="../05-book-appointment/BookAppointment.html?category=Hair&amp;service=Hair+Wash+%26+Blow+Dry" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
+          </figure>
+
+          <figure data-category="hair-styling" data-title="Editorial Wave Shaping" data-category-label="Hair Styling" data-book-category="Hair" data-book-service="Hair Styling" data-description="Hand-sculpted fluid waves styled with lightweight botanical gloss for effortless volume and soft movement." class="gallery-item lg:col-span-7 group flex flex-col gap-gutter-xs">
+            <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Editorial Wave Shaping in lightbox">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+                <img src="../assets/images/hero-wave-shaping.jpg" width="1200" height="896" loading="eager" alt="Stylist hands crafting fluid waves with precision" class="w-full h-full object-cover saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
+                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Editorial Wave Shaping</span>
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Hair Styling</span>
+              </div>
+            </button>
+            <a href="../05-book-appointment/BookAppointment.html?category=Hair&amp;service=Hair+Styling" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
+          </figure>
+
+          <figure data-category="hair-styling" data-title="Architectural Bob" data-category-label="Hair Styling" data-book-category="Hair" data-book-service="Women's Haircut" data-description="Precision jawline bob with clean internal graduation, tailored to frame cheekbones and hold its silhouette effortlessly." class="gallery-item lg:col-span-4 group flex flex-col gap-gutter-xs">
+            <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Architectural Bob in lightbox">
+              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+                <img src="../assets/images/hair-styling-cut.jpg" width="896" height="1200" loading="lazy" alt="Precision bob haircut in golden natural light" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
+                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Architectural Bob</span>
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Hair Styling</span>
+              </div>
+            </button>
+            <a href="../05-book-appointment/BookAppointment.html?category=Hair&amp;service=Women%27s+Haircut" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
+          </figure>
+
+          <figure data-category="hair-colour" data-title="Caramel Espresso Balayage" data-category-label="Hair Colour" data-book-category="Hair Colour &amp; Treatments" data-book-service="Balayage" data-description="Hand-painted warm caramel ribbons blended seamlessly into a deep espresso base for sun-lit dimension and low-maintenance grow-out." class="gallery-item lg:col-span-4 group flex flex-col gap-gutter-xs">
+            <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Caramel Espresso Balayage in lightbox">
+              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+                <img src="../assets/images/hair-colour-balayage.jpg" width="1200" height="896" loading="lazy" alt="Warm espresso and caramel balayage hair colour" class="w-full h-full object-cover saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
+                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Caramel Espresso Balayage</span>
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Hair Colour</span>
+              </div>
+            </button>
+            <a href="../05-book-appointment/BookAppointment.html?category=Hair+Colour+%26+Treatments&amp;service=Balayage" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
+          </figure>
+
+          <figure data-category="mens-grooming" data-title="Textured Classic Taper" data-category-label="Men's Grooming" data-book-category="Hair" data-book-service="Men's Haircut" data-description="Scissor-over-comb taper with natural crown texture and clean neckline detailing tailored to facial structure." class="gallery-item lg:col-span-4 group flex flex-col gap-gutter-xs">
+            <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Textured Classic Taper in lightbox">
+              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+                <img src="../assets/images/mens-taper-cut.jpg" width="896" height="1200" loading="lazy" alt="Classic textured men's taper haircut" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
+                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Textured Classic Taper</span>
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Men's Grooming</span>
+              </div>
+            </button>
+            <a href="../05-book-appointment/BookAppointment.html?category=Hair&amp;service=Men%27s+Haircut" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
+          </figure>
+
+          <figure data-category="interiors" data-title="Private Atelier &amp; Styling Suite" data-category-label="Salon Interiors" data-book-category="" data-book-service="" data-description="Quiet studio station with cognac leather seating, travertine stone counters, arched brushed brass mirrors, and diffused natural daylight." class="gallery-item sm:col-span-2 lg:col-span-8 group flex flex-col gap-gutter-xs">
+            <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Private Atelier and Styling Suite in lightbox">
+              <div class="aspect-[16/9] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+                <img src="../assets/images/private-atelier-station.jpg" width="1200" height="896" loading="lazy" alt="ÉLORA luxury minimalist salon styling station with cognac leather chair and arched brass mirror" class="w-full h-full object-cover saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
+                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Private Atelier &amp; Styling Suite</span>
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Salon Interiors</span>
+              </div>
+            </button>
+            <a href="../05-book-appointment/BookAppointment.html" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book a Studio Visit</a>
+          </figure>
+
+          <figure data-category="hair-colour" data-title="Espresso Mirror Gloss" data-category-label="Hair Colour" data-book-category="Hair Colour &amp; Treatments" data-book-service="Global Hair Colour" data-description="Ammonia-free demi-permanent colour glaze that enriches natural brunette tones while sealing the cuticle for glass-like lustre." class="gallery-item lg:col-span-4 group flex flex-col gap-gutter-xs">
+            <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Espresso Mirror Gloss in lightbox">
+              <div class="aspect-square w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+                <img src="../assets/images/espresso-mirror-gloss.jpg" width="1024" height="1024" loading="lazy" alt="Mirror-shine chocolate brunette hair gloss" class="w-full h-full object-cover saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
+                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Espresso Mirror Gloss</span>
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Hair Colour</span>
+              </div>
+            </button>
+            <a href="../05-book-appointment/BookAppointment.html?category=Hair+Colour+%26+Treatments&amp;service=Global+Hair+Colour" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
+          </figure>
+
+          <figure data-category="bridal" data-title="Sculptural Evening Chignon" data-category-label="Bridal" data-book-category="Bridal &amp; Occasion" data-book-service="Signature Bridal Hair Styling" data-description="Modern low chignon crafted with soft face-framing tendrils, engineered for all-evening comfort during bridal and formal occasions." class="gallery-item lg:col-span-4 group flex flex-col gap-gutter-xs">
+            <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Sculptural Evening Chignon in lightbox">
+              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+                <img src="../assets/images/bridal-chignon.jpg" width="896" height="1200" loading="lazy" alt="Modern sculptural chignon updo with soft tendrils" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
+                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Sculptural Evening Chignon</span>
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Bridal</span>
+              </div>
+            </button>
+            <a href="../05-book-appointment/BookAppointment.html?category=Bridal+%26+Occasion&amp;service=Signature+Bridal+Hair+Styling" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
+          </figure>
+
+          <figure data-category="bridal" data-title="Gold-Pinned Bridal Waves (Demo Look)" data-category-label="Bridal · Demo Placeholder" data-book-category="Bridal &amp; Occasion" data-book-service="Bridal Hair &amp; Draping Trial" data-description="Demonstration look (editable placeholder): Glossy side-swept waves accented with botanical gold pins. Replace with verified salon bridal photography." class="gallery-item lg:col-span-4 group flex flex-col gap-gutter-xs">
+            <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Gold-Pinned Bridal Waves demonstration look in lightbox">
+              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+                <img src="../assets/images/bridal-demo-waves.jpg" width="896" height="1200" loading="lazy" alt="Demonstration bridal look: glossy espresso waves with gold botanical hairpins" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
+                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Gold-Pinned Bridal Waves</span>
+                <span class="font-label text-label-sm uppercase tracking-widest text-muted-taupe shrink-0">Bridal · Demo</span>
+              </div>
+            </button>
+            <a href="../05-book-appointment/BookAppointment.html?category=Bridal+%26+Occasion&amp;service=Bridal+Hair+%26+Draping+Trial" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
+          </figure>
+
+          <figure data-category="bridal" data-title="Jasmine Low Bridal Bun (Demo Look)" data-category-label="Bridal · Demo Placeholder" data-book-category="Bridal &amp; Occasion" data-book-service="Signature Bridal Hair Styling" data-description="Demonstration look (editable placeholder): Textured low bridal bun with fresh ivory jasmine buds. Replace with verified salon bridal photography." class="gallery-item lg:col-span-4 group flex flex-col gap-gutter-xs">
+            <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Jasmine Low Bridal Bun demonstration look in lightbox">
+              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+                <img src="../assets/images/bridal-demo-bun.jpg" width="896" height="1200" loading="lazy" alt="Demonstration bridal look: textured low bridal bun with ivory jasmine buds" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
+                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Jasmine Low Bridal Bun</span>
+                <span class="font-label text-label-sm uppercase tracking-widest text-muted-taupe shrink-0">Bridal · Demo</span>
+              </div>
+            </button>
+            <a href="../05-book-appointment/BookAppointment.html?category=Bridal+%26+Occasion&amp;service=Signature+Bridal+Hair+Styling" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
+          </figure>
+
+          <figure data-category="bridal" data-title="Luminous Bridal Radiance (Demo Look)" data-category-label="Bridal · Demo Placeholder" data-book-category="Bridal &amp; Occasion" data-book-service="Pre-Bridal Radiance Ritual" data-description="Demonstration look (editable placeholder): Dewy pre-bridal skin prep and soft champagne-bronze finish. Replace with verified salon bridal photography." class="gallery-item lg:col-span-5 group flex flex-col gap-gutter-xs">
+            <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Luminous Bridal Radiance demonstration look in lightbox">
+              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+                <img src="../assets/images/bridal-demo-radiance.jpg" width="896" height="1200" loading="lazy" alt="Demonstration bridal look: dewy skin prep and soft champagne finish" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
+                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Luminous Bridal Radiance</span>
+                <span class="font-label text-label-sm uppercase tracking-widest text-muted-taupe shrink-0">Bridal · Demo</span>
+              </div>
+            </button>
+            <a href="../05-book-appointment/BookAppointment.html?category=Bridal+%26+Occasion&amp;service=Pre-Bridal+Radiance+Ritual" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
+          </figure>
+
+          <figure data-category="skin-beauty" data-title="Botanical Treatment Apothecary" data-category-label="Skin &amp; Beauty" data-book-category="Skin &amp; Beauty" data-book-service="Facial" data-description="Cold-pressed botanical elixirs and mineral clays custom-blended prior to each scalp and facial ritual." class="gallery-item lg:col-span-7 group flex flex-col gap-gutter-xs">
+            <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Botanical Treatment Apothecary in lightbox">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+                <img src="../assets/images/botanical-apothecary.jpg" width="1200" height="896" loading="lazy" alt="Amber botanical serums and travertine treatment bowls" class="w-full h-full object-cover saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
+                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Botanical Treatment Apothecary</span>
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Skin &amp; Beauty</span>
+              </div>
+            </button>
+            <a href="../05-book-appointment/BookAppointment.html?category=Skin+%26+Beauty&amp;service=Facial" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
+          </figure>
+
+          <figure data-category="skin-beauty" data-title="Restorative Skin Ritual" data-category-label="Skin &amp; Beauty" data-book-category="Skin &amp; Beauty" data-book-service="Facial" data-description="Lymphatic facial sculpting paired with barrier-repair hydration for calm, luminous skin." class="gallery-item lg:col-span-6 group flex flex-col gap-gutter-xs">
+            <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Restorative Skin Ritual in lightbox">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+                <img src="../assets/images/skin-facial-ritual.jpg" width="896" height="1200" loading="lazy" alt="Glowing natural skin during luxury facial treatment" class="w-full h-full object-cover object-center saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
+                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Restorative Skin Ritual</span>
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Skin &amp; Beauty</span>
+              </div>
+            </button>
+            <a href="../05-book-appointment/BookAppointment.html?category=Skin+%26+Beauty&amp;service=Facial" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
+          </figure>
+
+          <figure data-category="mens-grooming" data-title="Tailored Cut &amp; Beard Sculpt" data-category-label="Men's Grooming" data-book-category="Grooming" data-book-service="Grooming Packages" data-description="Precision haircut combined with hot-towel beard sculpting and soothing botanical aftercare." class="gallery-item lg:col-span-6 group flex flex-col gap-gutter-xs">
+            <button type="button" class="gallery-trigger text-left w-full flex flex-col gap-gutter-sm rounded-sm" aria-label="View Tailored Cut and Beard Sculpt in lightbox">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+                <img src="../assets/images/grooming-beard-sculpt.jpg" width="896" height="1200" loading="lazy" alt="Refined men's haircut and tailored beard grooming" class="w-full h-full object-cover object-top saturate-[0.95] contrast-[1.02] transition-transform duration-image-reveal ease-image-reveal group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-1 w-full">
+                <span class="font-body text-title-md text-light-on-surface group-hover:text-light-on-surface-variant transition-colors duration-state-change">Tailored Cut &amp; Beard Sculpt</span>
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant shrink-0">Men's Grooming</span>
+              </div>
+            </button>
+            <a href="../05-book-appointment/BookAppointment.html?category=Grooming&amp;service=Grooming+Packages" class="min-h-11 inline-flex items-center self-start font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold hover:text-light-on-surface-variant">Book This Look</a>
+          </figure>
+
+        </div>
+      </section>
+
+      <!-- FINAL BOOKING CTA -->
+      <section class="bg-soft-beige border-t border-light-outline-variant py-section-sm lg:py-section-lg">
+        <div class="max-w-4xl mx-auto px-page-margin lg:px-gutter-xl text-center flex flex-col items-center gap-gutter-lg">
+          <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+            INSPIRED BY A LOOK?
+          </span>
+          <h2 class="font-headline text-headline-xl-mobile lg:text-headline-xl text-light-on-surface">
+            Let's Craft Yours.
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+            Bring your inspiration to your consultation and our specialists will tailor it to your hair texture and personal style.
+          </p>
+          <a href="../05-book-appointment/BookAppointment.html" class="min-h-12 inline-flex items-center justify-center bg-light-primary text-light-on-primary px-8 py-4 rounded-sm uppercase tracking-widest font-label text-label-lg transition-colors duration-state-change hover:bg-muted-taupe">
+            Book an Appointment
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <footer class="bg-deep-espresso text-warm-ivory border-t border-muted-taupe">
+      <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-10 lg:py-14">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-10 border-b border-muted-taupe">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <span class="font-display text-headline-md tracking-widest uppercase text-warm-ivory">ÉLORA</span>
+            <p class="font-body text-body-md text-soft-beige max-w-xs">
+              Where Beauty Meets Artistry. Your Style. Our Artistry. An Experience Beyond Ordinary.
+            </p>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-champagne-gold mb-1">Navigate</span>
+            <a href="../01-home/Home.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Home</a>
+            <a href="../02-about/About.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">About ÉLORA</a>
+            <a href="../03-services/Services.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Services</a>
+            <a href="../04-gallery/Gallery.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Gallery</a>
+            <a href="../05-book-appointment/BookAppointment.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Book Appointment</a>
+            <a href="../06-contact/Contact.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Contact</a>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-champagne-gold mb-1">Services</span>
+            <a href="../03-services/Services.html#hair" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Hair Styling &amp; Haircuts</a>
+            <a href="../03-services/Services.html#colour" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Hair Colour &amp; Treatments</a>
+            <a href="../03-services/Services.html#skin" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Skin &amp; Beauty</a>
+            <a href="../03-services/Services.html#grooming" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Grooming &amp; Self Care</a>
+            <a href="../03-services/Services.html#bridal" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Bridal &amp; Occasion</a>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-champagne-gold mb-1">Visit &amp; Hours</span>
+            <p data-elora-address class="font-body text-body-sm text-soft-beige">[Salon Address Placeholder — Pending Verification]</p>
+            <p data-elora-hours-compact class="font-body text-body-sm text-soft-beige">Tue – Sun: 10:00 AM – 8:30 PM (Mon Closed)</p>
+            <p class="font-body text-body-sm text-soft-beige">Phone: <span data-elora-phone-text>+91 98XXX XXXXX (Placeholder)</span></p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+              <a data-elora-whatsapp-link class="font-label text-label-sm uppercase tracking-widest text-champagne-gold border-b border-champagne-gold pb-0.5 hover:text-warm-ivory">WhatsApp</a>
+              <span data-elora-social data-elora-social-context="footer"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-soft-beige">
+          <p class="font-body text-body-sm">© 2026 ÉLORA Luxury Unisex Salon. Brand showcase.</p>
+          <p class="font-body text-body-sm">All rates and contact details are illustrative placeholders.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- EDITORIAL LIGHTBOX MODAL -->
+  <div id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-describedby="lightbox-description" class="hidden fixed inset-0 z-50 bg-deep-espresso/95 text-warm-ivory flex flex-col justify-between p-page-margin lg:p-gutter-xl">
+    <div class="flex items-center justify-between gap-gutter-md">
+      <span id="lightbox-counter" class="font-mono text-mono-md text-soft-beige tabular-nums">1 / 14</span>
+      <button id="lightbox-close" type="button" aria-label="Close lightbox" class="inline-flex items-center justify-center w-11 h-11 rounded-sm border border-muted-taupe text-warm-ivory hover:border-champagne-gold transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 flex items-center justify-center gap-gutter-md lg:gap-gutter-xl my-gutter-md min-h-0">
+      <button id="lightbox-prev" type="button" aria-label="Previous image" class="hidden sm:inline-flex items-center justify-center w-12 h-12 rounded-sm border border-muted-taupe text-warm-ivory hover:border-champagne-gold transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_left</span>
+      </button>
+
+      <div id="lightbox-stage" class="max-w-3xl w-full flex flex-col items-center gap-gutter-md">
+        <div class="w-full max-h-[55vh] flex items-center justify-center overflow-hidden rounded-sm border border-muted-taupe bg-deep-espresso">
+          <img id="lightbox-img" src="" alt="" class="max-h-[55vh] w-auto object-contain">
+        </div>
+        <div class="w-full flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md text-center sm:text-left">
+          <div class="flex flex-col gap-1">
+            <span id="lightbox-category" class="font-label text-label-sm uppercase tracking-widest text-champagne-gold"></span>
+            <h3 id="lightbox-title" class="font-headline text-headline-md text-warm-ivory"></h3>
+            <p id="lightbox-description" class="font-body text-body-md text-soft-beige max-w-xl"></p>
+          </div>
+          <a id="lightbox-book-btn" href="../05-book-appointment/BookAppointment.html" class="min-h-11 shrink-0 inline-flex items-center justify-center bg-warm-ivory text-deep-espresso px-6 py-3 rounded-sm uppercase tracking-widest font-label text-label-sm hover:bg-soft-beige transition-colors duration-state-change">
+            Book This Look
+          </a>
+        </div>
+      </div>
+
+      <button id="lightbox-next" type="button" aria-label="Next image" class="hidden sm:inline-flex items-center justify-center w-12 h-12 rounded-sm border border-muted-taupe text-warm-ivory hover:border-champagne-gold transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+
+    <!-- Mobile prev/next controls -->
+    <div class="flex sm:hidden items-center justify-between gap-gutter-md pt-gutter-sm border-t border-muted-taupe">
+      <button id="lightbox-prev-mobile" type="button" aria-label="Previous image" class="inline-flex items-center gap-2 min-h-11 px-4 rounded-sm border border-muted-taupe text-warm-ivory font-label text-label-sm uppercase tracking-widest">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_left</span>
+        <span>Prev</span>
+      </button>
+      <button id="lightbox-next-mobile" type="button" aria-label="Next image" class="inline-flex items-center gap-2 min-h-11 px-4 rounded-sm border border-muted-taupe text-warm-ivory font-label text-label-sm uppercase tracking-widest">
+        <span>Next</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="../assets/js/salon-config.js"></script>
+  <script>
+    (function () {
+      const pageShell = document.getElementById('page-shell');
+      const tabs = document.querySelectorAll('.gallery-tab');
+      const items = Array.from(document.querySelectorAll('.gallery-item'));
+      const countLabel = document.getElementById('gallery-count');
+
+      function getVisibleItems() {
+        return items.filter((item) => !item.classList.contains('hidden'));
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-filter');
+          tabs.forEach((t) => {
+            const isSelected = t === tab;
+            t.setAttribute('aria-selected', String(isSelected));
+            t.classList.toggle('border-champagne-gold', isSelected);
+            t.classList.toggle('text-light-on-surface', isSelected);
+            t.classList.toggle('border-transparent', !isSelected);
+            t.classList.toggle('text-light-on-surface-variant', !isSelected);
+          });
+
+          let visibleCount = 0;
+          items.forEach((item) => {
+            const cats = (item.getAttribute('data-category') || '').split(/\s+/);
+            const matches = filter === 'all' || cats.includes(filter);
+            item.classList.toggle('hidden', !matches);
+            if (matches) visibleCount++;
+          });
+
+          if (countLabel) {
+            countLabel.textContent = `${visibleCount} Curated ${visibleCount === 1 ? 'Work' : 'Works'}`;
+          }
+        });
+      });
+
+      const lightbox = document.getElementById('gallery-lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbTitle = document.getElementById('lightbox-title');
+      const lbCategory = document.getElementById('lightbox-category');
+      const lbDesc = document.getElementById('lightbox-description');
+      const lbCounter = document.getElementById('lightbox-counter');
+      const lbBookBtn = document.getElementById('lightbox-book-btn');
+      const lbClose = document.getElementById('lightbox-close');
+      const lbPrev = document.getElementById('lightbox-prev');
+      const lbNext = document.getElementById('lightbox-next');
+      const lbPrevMobile = document.getElementById('lightbox-prev-mobile');
+      const lbNextMobile = document.getElementById('lightbox-next-mobile');
+      const lbStage = document.getElementById('lightbox-stage');
+
+      let currentIndex = 0;
+      let lastFocusedTrigger = null;
+
+      function getFocusableInModal() {
+        if (!lightbox) return [];
+        return Array.from(
+          lightbox.querySelectorAll('a[href], button:not([disabled])')
+        ).filter((el) => el.offsetParent !== null);
+      }
+
+      function renderLightbox(index) {
+        const visible = getVisibleItems();
+        if (!visible.length) return;
+        currentIndex = (index + visible.length) % visible.length;
+        const item = visible[currentIndex];
+        const img = item.querySelector('img');
+        if (lbImg && img) {
+          lbImg.src = img.getAttribute('src') || '';
+          lbImg.alt = img.getAttribute('alt') || '';
+        }
+        if (lbTitle) lbTitle.textContent = item.getAttribute('data-title') || '';
+        if (lbCategory) lbCategory.textContent = item.getAttribute('data-category-label') || '';
+        if (lbDesc) lbDesc.textContent = item.getAttribute('data-description') || '';
+        if (lbCounter) lbCounter.textContent = `${currentIndex + 1} / ${visible.length}`;
+        if (lbBookBtn) {
+          const cat = item.getAttribute('data-book-category') || '';
+          const svc = item.getAttribute('data-book-service') || '';
+          if (cat && svc) {
+            lbBookBtn.href = `../05-book-appointment/BookAppointment.html?category=${encodeURIComponent(cat)}&service=${encodeURIComponent(svc)}`;
+            lbBookBtn.textContent = 'Book This Look';
+          } else {
+            lbBookBtn.href = '../05-book-appointment/BookAppointment.html';
+            lbBookBtn.textContent = 'Book a Visit';
+          }
+        }
+      }
+
+      function openLightbox(item, triggerEl) {
+        const visible = getVisibleItems();
+        const idx = visible.indexOf(item);
+        if (idx === -1 || !lightbox) return;
+        lastFocusedTrigger = triggerEl || document.activeElement;
+        renderLightbox(idx);
+        lightbox.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (pageShell) {
+          pageShell.setAttribute('aria-hidden', 'true');
+          pageShell.inert = true;
+        }
+        if (lbClose) lbClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!lightbox || lightbox.classList.contains('hidden')) return;
+        lightbox.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (pageShell) {
+          pageShell.removeAttribute('aria-hidden');
+          pageShell.inert = false;
+        }
+        if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+          lastFocusedTrigger.focus();
+        }
+      }
+
+      items.forEach((item) => {
+        const trigger = item.querySelector('.gallery-trigger');
+        if (trigger) {
+          trigger.addEventListener('click', () => openLightbox(item, trigger));
+        }
+      });
+
+      if (lbClose) lbClose.addEventListener('click', closeLightbox);
+      if (lbPrev) lbPrev.addEventListener('click', () => renderLightbox(currentIndex - 1));
+      if (lbNext) lbNext.addEventListener('click', () => renderLightbox(currentIndex + 1));
+      if (lbPrevMobile) lbPrevMobile.addEventListener('click', () => renderLightbox(currentIndex - 1));
+      if (lbNextMobile) lbNextMobile.addEventListener('click', () => renderLightbox(currentIndex + 1));
+
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox || lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeLightbox();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          renderLightbox(currentIndex - 1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          renderLightbox(currentIndex + 1);
+        } else if (e.key === 'Tab') {
+          const focusables = getFocusableInModal();
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      let touchStartX = 0;
+      if (lbStage) {
+        lbStage.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        lbStage.addEventListener('touchend', (e) => {
+          const deltaX = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(deltaX) > 40) {
+            if (deltaX > 0) renderLightbox(currentIndex - 1);
+            else renderLightbox(currentIndex + 1);
+          }
+        }, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>
