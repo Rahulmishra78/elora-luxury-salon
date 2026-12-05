@@ -1,0 +1,11 @@
+{
+  "name": "elora-salon-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ÉLORA — Modern Editorial Luxury Unisex Salon 6-page responsive website",
+  "scripts": {
+    "dev": "node scripts/serve.js",
+    "build": "node scripts/build.js",
+    "lint": "node scripts/lint.js"
+  }
+}
