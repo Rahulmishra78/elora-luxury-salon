@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book an Appointment — ÉLORA Luxury Unisex Salon</title>
+  <meta name="description" content="Request an appointment enquiry at ÉLORA Luxury Unisex Salon for hair, colour, skin, grooming, and bridal services.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F5F0E8',
+        'deep-espresso': '#29231F',
+        'champagne-gold': '#B99A70',
+        'soft-beige': '#E5D9C9',
+        'muted-taupe': '#74675B',
+        'pure-white': '#FFFFFF',
+        'accent': '#B99A70',
+        'success': '#2E5A3E',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#29231F',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#B99A70',
+        'light-on-secondary': '#29231F',
+        'light-surface': '#F5F0E8',
+        'light-on-surface': '#29231F',
+        'light-surface-container': '#E5D9C9',
+        'light-on-surface-container': '#29231F',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#29231F',
+        'light-surface-variant': '#E5D9C9',
+        'light-on-surface-variant': '#5C5248',
+        'light-outline': '#B99A70',
+        'light-outline-variant': '#D5C8B8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-xl': ['48px', { lineHeight: '54px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-xl-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-reveal': '500ms',
+        'drawer-slide': '300ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Lato:wght@300;400;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/elora.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-deep-espresso">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- SHARED HEADER -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../01-home/Home.html" class="font-display text-headline-md tracking-widest text-light-on-surface uppercase min-h-11 inline-flex items-center">
+          <span>ÉLORA</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="../01-home/Home.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Home</a>
+          <a href="../02-about/About.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">About</a>
+          <a href="../03-services/Services.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Services</a>
+          <a href="../04-gallery/Gallery.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Gallery</a>
+          <a href="../06-contact/Contact.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="../05-book-appointment/BookAppointment.html" aria-current="page" class="hidden sm:inline-flex items-center justify-center min-h-11 bg-light-primary text-light-on-primary px-6 py-3 rounded-sm uppercase tracking-widest font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-muted-taupe">
+            Book Appointment
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-light-outline-variant text-light-on-surface transition-colors duration-state-change hover:border-light-primary">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" class="hidden lg:hidden bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-md">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
+          <a href="../01-home/Home.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Home</a>
+          <a href="../02-about/About.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">About</a>
+          <a href="../03-services/Services.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Services</a>
+          <a href="../04-gallery/Gallery.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Gallery</a>
+          <a href="../06-contact/Contact.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Contact</a>
+          <a href="../05-book-appointment/BookAppointment.html" aria-current="page" class="mt-2 min-h-12 inline-flex items-center justify-center bg-light-primary text-light-on-primary px-6 py-3.5 rounded-sm uppercase tracking-widest font-label text-label-lg">Book Appointment</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- HERO HEADER -->
+      <section class="bg-soft-beige border-b border-light-outline-variant py-section-sm lg:py-14">
+        <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
+              APPOINTMENT ENQUIRY
+            </span>
+            <h1 class="font-display text-display-lg-mobile md:text-headline-xl lg:text-display-lg text-light-on-surface text-balance">
+              Let's Make Time for You.
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Tell us what you're looking for and our team will help arrange your salon experience.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENQUIRY FORM & SALON DETAILS -->
+      <section class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-section-sm md:py-12 lg:py-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-12 items-start">
+
+          <!-- LEFT: APPOINTMENT ENQUIRY FORM -->
+          <div class="lg:col-span-7 bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg md:p-gutter-xl">
+            <div class="mb-gutter-lg pb-gutter-md border-b border-light-outline-variant">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">ENQUIRY FORM</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface mt-1">
+                Request Your Slot
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-1">
+                Fields marked with * are required. Submitting creates a booking enquiry—appointments are confirmed manually by our salon concierge once availability is verified.
+              </p>
+            </div>
+
+            <!-- Error Summary Banner (hidden by default) -->
+            <div id="booking-error-banner" role="alert" aria-live="polite" class="hidden mb-gutter-lg p-gutter-md border border-error bg-light-surface rounded-sm text-error">
+              <p id="booking-error-summary-text" class="font-body text-body-sm">Please review and complete all required fields highlighted below before requesting your appointment.</p>
+            </div>
+
+            <!-- Intermediate Enquiry-Submitted State (hidden by default) -->
+            <div id="booking-success-banner" role="status" aria-live="polite" class="hidden mb-gutter-lg p-gutter-lg md:p-gutter-xl border border-champagne-gold bg-soft-beige rounded-sm flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+                <div class="flex items-center gap-2 text-light-on-surface">
+                  <span class="material-symbols-outlined text-champagne-gold" aria-hidden="true">schedule_send</span>
+                  <h3 class="font-title text-title-lg">Booking Enquiry Prepared — Pending Confirmation</h3>
+                </div>
+                <span class="font-label text-label-sm uppercase tracking-widest px-3 py-1 border border-champagne-gold bg-light-surface rounded-sm text-light-on-surface">
+                  Not Confirmed Yet
+                </span>
+              </div>
+
+              <p id="booking-next-step-copy" class="font-body text-body-md text-light-on-surface text-pretty">
+                Your appointment is <strong>not confirmed yet</strong>. This static showcase does not transmit live reservations; once the salon's verified WhatsApp/booking backend is connected, your enquiry is sent directly to the concierge for manual confirmation.
+              </p>
+
+              <dl id="enquiry-summary" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-md text-body-sm">
+                <div>
+                  <dt class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Guest</dt>
+                  <dd id="summary-name" class="font-body text-body-md text-light-on-surface mt-0.5"></dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Mobile &amp; Email</dt>
+                  <dd id="summary-phone" class="font-mono text-mono-md text-light-on-surface tabular-nums mt-0.5 break-all"></dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Service(s)</dt>
+                  <dd id="summary-service" class="font-body text-body-md text-light-on-surface mt-0.5"></dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Total Duration &amp; Estimate</dt>
+                  <dd id="summary-totals" class="font-mono text-mono-md text-light-on-surface tabular-nums mt-0.5"></dd>
+                </div>
+                <div class="sm:col-span-2">
+                  <dt class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Preferred Schedule</dt>
+                  <dd id="summary-schedule" class="font-body text-body-md text-light-on-surface mt-0.5"></dd>
+                </div>
+              </dl>
+
+              <div class="pt-gutter-xs flex flex-wrap items-center gap-gutter-md">
+                <a id="whatsapp-launch-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden min-h-11 inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary px-6 py-3.5 rounded-sm uppercase tracking-widest font-label text-label-lg hover:bg-muted-taupe transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">chat</span>
+                  <span>Send on WhatsApp</span>
+                </a>
+                <button id="copy-enquiry-btn" type="button" class="min-h-11 inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary px-6 py-3.5 rounded-sm uppercase tracking-widest font-label text-label-lg hover:bg-muted-taupe transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                  <span>Copy Enquiry Summary</span>
+                </button>
+                <button id="edit-enquiry-btn" type="button" class="min-h-11 inline-flex items-center justify-center px-5 py-3.5 border border-light-primary rounded-sm uppercase tracking-widest font-label text-label-lg text-light-primary hover:bg-light-surface transition-colors duration-state-change">
+                  Edit Details
+                </button>
+              </div>
+              <p id="copy-enquiry-status" aria-live="polite" class="hidden font-body text-body-sm text-success"></p>
+            </div>
+
+            <form id="booking-form" novalidate class="flex flex-col gap-gutter-xl">
+              <!-- Guest Details -->
+              <div class="flex flex-col gap-gutter-md">
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant border-b border-light-outline-variant pb-1">
+                  01 · Guest Details
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg uppercase tracking-widest text-light-on-surface">Full Name *</span>
+                    <input id="full-name" name="fullName" type="text" autocomplete="name" required aria-describedby="error-full-name" placeholder="e.g. Ananya Sharma" class="w-full min-h-12 bg-light-surface-card border border-light-outline-variant rounded-sm px-gutter-md py-3 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change">
+                    <span id="error-full-name" aria-live="polite" class="hidden font-body text-body-sm text-error">Please enter your full name (at least 2 characters).</span>
+                  </label>
+
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg uppercase tracking-widest text-light-on-surface">Mobile Number *</span>
+                    <div class="flex items-stretch">
+                      <span class="inline-flex items-center px-3 bg-soft-beige border border-r-0 border-light-outline-variant rounded-l-sm font-mono text-mono-md text-light-on-surface select-none">+91</span>
+                      <input id="phone-number" name="phoneNumber" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel-national" required aria-describedby="hint-phone-number error-phone-number" placeholder="98XXX XXXXX" class="w-full min-h-12 bg-light-surface-card border border-light-outline-variant rounded-r-sm px-gutter-md py-3 font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change">
+                    </div>
+                    <span id="hint-phone-number" class="font-body text-body-sm text-light-on-surface-variant">10-digit Indian mobile number for WhatsApp coordination.</span>
+                    <span id="error-phone-number" aria-live="polite" class="hidden font-body text-body-sm text-error">Enter a valid 10-digit Indian mobile number (starting with 6–9).</span>
+                  </label>
+
+                  <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg uppercase tracking-widest text-light-on-surface">Email Address *</span>
+                    <input id="guest-email" name="guestEmail" type="email" autocomplete="email" required aria-describedby="error-guest-email" placeholder="you@domain.com" class="w-full min-h-12 bg-light-surface-card border border-light-outline-variant rounded-sm px-gutter-md py-3 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change">
+                    <span id="error-guest-email" aria-live="polite" class="hidden font-body text-body-sm text-error">Please enter a valid email address for booking updates.</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Service Selection -->
+              <div class="flex flex-col gap-gutter-md">
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant border-b border-light-outline-variant pb-1">
+                  02 · Service Selection
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg uppercase tracking-widest text-light-on-surface">Service Category *</span>
+                    <select id="service-category" name="serviceCategory" required aria-describedby="error-service-category" class="w-full min-h-12 bg-light-surface-card border border-light-outline-variant rounded-sm px-gutter-md py-3 text-body-md text-light-on-surface focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change">
+                      <option value="">Select a category</option>
+                    </select>
+                    <span id="error-service-category" aria-live="polite" class="hidden font-body text-body-sm text-error">Please select a service category.</span>
+                  </label>
+
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg uppercase tracking-widest text-light-on-surface">Preferred Service *</span>
+                    <select id="preferred-service" name="preferredService" required disabled aria-describedby="error-preferred-service" class="w-full min-h-12 bg-light-surface-card border border-light-outline-variant rounded-sm px-gutter-md py-3 text-body-md text-light-on-surface disabled:bg-light-surface disabled:text-light-on-surface-variant focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change">
+                      <option value="">Select a category first</option>
+                    </select>
+                    <span id="error-preferred-service" aria-live="polite" class="hidden font-body text-body-sm text-error">Please choose your preferred service.</span>
+                  </label>
+                </div>
+
+                <!-- Live Selected Service Summary -->
+                <div id="selected-service-summary" aria-live="polite" class="hidden bg-soft-beige border border-champagne-gold rounded-sm px-gutter-md py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-0.5">
+                    <span id="selected-service-label" class="font-body text-body-sm text-light-on-surface font-bold"></span>
+                    <span id="selected-service-note" class="font-body text-body-sm text-light-on-surface-variant"></span>
+                  </div>
+                  <span id="selected-service-meta" class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0"></span>
+                </div>
+
+                <!-- Optional Secondary Service & Stylist Preference -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg uppercase tracking-widest text-light-on-surface">Add Another Service</span>
+                    <select id="secondary-service" name="secondaryService" class="w-full min-h-12 bg-light-surface-card border border-light-outline-variant rounded-sm px-gutter-md py-3 text-body-md text-light-on-surface focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change">
+                      <option value="">None (single service)</option>
+                    </select>
+                  </label>
+
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg uppercase tracking-widest text-light-on-surface">Stylist Preference</span>
+                    <select id="stylist-preference" name="stylistPreference" class="w-full min-h-12 bg-light-surface-card border border-light-outline-variant rounded-sm px-gutter-md py-3 text-body-md text-light-on-surface focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change">
+                      <option value="">No preference (first available)</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Preferred Schedule -->
+              <div class="flex flex-col gap-gutter-md">
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant border-b border-light-outline-variant pb-1">
+                  03 · Preferred Schedule
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg uppercase tracking-widest text-light-on-surface">Preferred Date *</span>
+                    <input id="preferred-date" name="preferredDate" type="date" required aria-describedby="hint-preferred-date error-preferred-date" class="w-full min-h-12 bg-light-surface-card border border-light-outline-variant rounded-sm px-gutter-md py-3 text-body-md text-light-on-surface focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change">
+                    <span id="hint-preferred-date" class="font-body text-body-sm text-light-on-surface-variant">Open Tuesday – Sunday (Closed Mondays).</span>
+                    <span id="error-preferred-date" aria-live="polite" class="hidden font-body text-body-sm text-error">Please select today or a future date (Tuesday – Sunday).</span>
+                  </label>
+
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg uppercase tracking-widest text-light-on-surface">Preferred Time Window *</span>
+                    <select id="preferred-time" name="preferredTime" required aria-describedby="hint-preferred-time error-preferred-time" class="w-full min-h-12 bg-light-surface-card border border-light-outline-variant rounded-sm px-gutter-md py-3 text-body-md text-light-on-surface focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change">
+                      <option value="">Select a time window</option>
+                    </select>
+                    <span id="hint-preferred-time" aria-live="polite" class="font-body text-body-sm text-light-on-surface-variant">Salon hours: 10:00 AM – 8:30 PM.</span>
+                    <span id="error-preferred-time" aria-live="polite" class="hidden font-body text-body-sm text-error">Please select a compatible time window.</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Additional Message -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <label for="additional-message" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface">Additional Message</label>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Optional</span>
+                </div>
+                <textarea id="additional-message" name="additionalMessage" rows="4" maxlength="400" placeholder="Share hair length, colour history, or any questions for our team..." class="w-full bg-light-surface-card border border-light-outline-variant rounded-sm px-gutter-md py-3 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change"></textarea>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Helpful for colour or keratin consultations so we can allocate adequate time.</span>
+              </div>
+
+              <!-- Submit & Privacy Note -->
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-md">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                  <button type="submit" class="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary px-8 py-4 rounded-sm uppercase tracking-widest font-label text-label-lg transition-colors duration-state-change hover:bg-muted-taupe">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">send</span>
+                    <span>Request Appointment</span>
+                  </button>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">
+                    Enquiry only · Confirmed manually by salon
+                  </span>
+                </div>
+
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  <strong>Privacy Note:</strong> Your name, mobile number, email, and service preferences are used solely to prepare your booking enquiry and coordinate your salon visit.
+                </p>
+              </div>
+            </form>
+          </div>
+
+          <!-- RIGHT: SALON PHOTO, SALON INFORMATION & SEPARATE RESERVATION POLICY -->
+          <aside class="lg:col-span-5 flex flex-col gap-gutter-lg lg:gap-gutter-xl">
+            <div class="aspect-[16/10] overflow-hidden rounded-sm border border-light-outline-variant bg-soft-beige">
+              <img src="../assets/images/private-atelier-station.jpg" width="1200" height="896" loading="lazy" alt="ÉLORA private styling station in warm natural light" class="w-full h-full object-cover">
+            </div>
+
+            <div class="bg-soft-beige border border-light-outline-variant rounded-sm p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div>
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">CONCIERGE DETAILS</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface mt-1">
+                  Salon Information
+                </h2>
+              </div>
+
+              <div class="flex flex-col gap-gutter-lg border-t border-light-outline-variant pt-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-champagne-gold mt-0.5" aria-hidden="true">location_on</span>
+                  <div class="flex flex-col gap-1">
+                    <p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Address (Placeholder)</p>
+                    <p data-elora-address class="font-body text-body-md text-light-on-surface">[Salon Address Placeholder — Pending Verification]</p>
+                    <a data-elora-maps-link data-elora-maps-mode="search" class="min-h-11 inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-widest text-light-primary border-b border-champagne-gold self-start hover:text-light-on-surface-variant transition-colors duration-state-change">
+                      <span data-elora-maps-label>View on Google Maps</span>
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-champagne-gold mt-0.5" aria-hidden="true">schedule</span>
+                  <div class="flex flex-col gap-0.5">
+                    <p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Opening Hours</p>
+                    <p data-elora-hours class="font-body text-body-md text-light-on-surface text-balance">Tue – Sun: 10:00 AM – 8:30 PM</p>
+                    <p data-elora-hours-closed class="font-body text-body-sm text-light-on-surface-variant">Monday: Closed for team training</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-champagne-gold mt-0.5" aria-hidden="true">call</span>
+                  <div class="flex flex-col gap-0.5">
+                    <p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">Phone (Placeholder)</p>
+                    <a data-elora-phone-link class="min-h-11 inline-flex items-center font-mono text-mono-md text-light-on-surface tabular-nums border-b border-transparent hover:border-champagne-gold self-start transition-colors duration-state-change">
+                      +91 98XXX XXXXX (Placeholder)
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-champagne-gold mt-0.5" aria-hidden="true">chat</span>
+                  <div class="flex flex-col gap-1">
+                    <p class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">WhatsApp Concierge</p>
+                    <a data-elora-whatsapp-link class="min-h-11 inline-flex items-center gap-1.5 font-label text-label-lg uppercase tracking-widest text-light-primary border-b border-champagne-gold self-start hover:text-light-on-surface-variant transition-colors duration-state-change">
+                      <span>Chat on WhatsApp</span>
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SEPARATE RESERVATION POLICY SECTION -->
+            <section aria-labelledby="policy-heading" class="bg-light-surface-card border border-light-outline-variant rounded-sm p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+                <span id="policy-heading" class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">RESERVATION POLICY</span>
+                <span class="material-symbols-outlined text-body-md text-champagne-gold" aria-hidden="true">verified_user</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                <li>• Every visit begins with a complimentary 10-minute personal consultation.</li>
+                <li>• Submitted requests are subject to stylist availability and manual confirmation by our concierge.</li>
+                <li>• Long treatments (150+ mins) must finish before our 8:30 PM closing time and cannot be scheduled in the 6:00–8:00 PM evening window.</li>
+                <li>• Kindly notify us at least 4 hours in advance for rescheduling or cancellations.</li>
+              </ul>
+            </section>
+          </aside>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <footer class="bg-deep-espresso text-warm-ivory border-t border-muted-taupe">
+      <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-10 lg:py-14">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-10 border-b border-muted-taupe">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <span class="font-display text-headline-md tracking-widest uppercase text-warm-ivory">ÉLORA</span>
+            <p class="font-body text-body-md text-soft-beige max-w-xs">
+              Where Beauty Meets Artistry. Your Style. Our Artistry. An Experience Beyond Ordinary.
+            </p>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-champagne-gold mb-1">Navigate</span>
+            <a href="../01-home/Home.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Home</a>
+            <a href="../02-about/About.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">About ÉLORA</a>
+            <a href="../03-services/Services.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Services</a>
+            <a href="../04-gallery/Gallery.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Gallery</a>
+            <a href="../05-book-appointment/BookAppointment.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Book Appointment</a>
+            <a href="../06-contact/Contact.html" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Contact</a>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-champagne-gold mb-1">Services</span>
+            <a href="../03-services/Services.html#hair" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Hair Styling &amp; Haircuts</a>
+            <a href="../03-services/Services.html#colour" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Hair Colour &amp; Treatments</a>
+            <a href="../03-services/Services.html#skin" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Skin &amp; Beauty</a>
+            <a href="../03-services/Services.html#grooming" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Grooming &amp; Self Care</a>
+            <a href="../03-services/Services.html#bridal" class="font-body text-body-sm text-soft-beige hover:text-warm-ivory py-0.5">Bridal &amp; Occasion</a>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-champagne-gold mb-1">Visit &amp; Hours</span>
+            <p data-elora-address class="font-body text-body-sm text-soft-beige">[Salon Address Placeholder — Pending Verification]</p>
+            <p data-elora-hours-compact class="font-body text-body-sm text-soft-beige">Tue – Sun: 10:00 AM – 8:30 PM (Mon Closed)</p>
+            <p class="font-body text-body-sm text-soft-beige">Phone: <span data-elora-phone-text>+91 98XXX XXXXX (Placeholder)</span></p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+              <a data-elora-whatsapp-link class="font-label text-label-sm uppercase tracking-widest text-champagne-gold border-b border-champagne-gold pb-0.5 hover:text-warm-ivory">WhatsApp</a>
+              <span data-elora-social data-elora-social-context="footer"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-soft-beige">
+          <p class="font-body text-body-sm">© 2026 ÉLORA Luxury Unisex Salon. Brand showcase.</p>
+          <p class="font-body text-body-sm">All rates and contact details are illustrative placeholders.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../assets/js/salon-config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.ELORA_CONFIG;
+      const shared = window.ELORA_SHARED;
+      const EVENING_SLOT = 'Evening (6:00 PM – 8:00 PM)';
+      const MAX_EVENING_DURATION_MINS = 149; // >= 150 mins cannot reliably finish before 8:30 PM closing
+
+      const categorySelect = document.getElementById('service-category');
+      const serviceSelect = document.getElementById('preferred-service');
+      const secondarySelect = document.getElementById('secondary-service');
+      const stylistSelect = document.getElementById('stylist-preference');
+      const dateInput = document.getElementById('preferred-date');
+      const timeSelect = document.getElementById('preferred-time');
+      const timeHint = document.getElementById('hint-preferred-time');
+
+      const serviceSummaryCard = document.getElementById('selected-service-summary');
+      const serviceSummaryLabel = document.getElementById('selected-service-label');
+      const serviceSummaryNote = document.getElementById('selected-service-note');
+      const serviceSummaryMeta = document.getElementById('selected-service-meta');
+
+      const form = document.getElementById('booking-form');
+      const errorBanner = document.getElementById('booking-error-banner');
+      const errorSummaryText = document.getElementById('booking-error-summary-text');
+      const successBanner = document.getElementById('booking-success-banner');
+      const nextStepCopy = document.getElementById('booking-next-step-copy');
+      const whatsappLink = document.getElementById('whatsapp-launch-link');
+      const copyBtn = document.getElementById('copy-enquiry-btn');
+      const copyStatus = document.getElementById('copy-enquiry-status');
+      const editEnquiryBtn = document.getElementById('edit-enquiry-btn');
+
+      let latestSummaryText = '';
+
+      // Populate Categories
+      if (categorySelect && cfg) {
+        Object.keys(cfg.servicesCatalog).forEach((cat) => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          categorySelect.appendChild(opt);
+        });
+      }
+
+      // Populate Stylist Placeholders
+      if (stylistSelect && cfg) {
+        cfg.stylistPlaceholders.forEach((artist) => {
+          const opt = document.createElement('option');
+          opt.value = artist.label;
+          opt.textContent = artist.label;
+          stylistSelect.appendChild(opt);
+        });
+      }
+
+      // Populate Secondary Service choices across catalog (excluding identical primary)
+      function populateSecondaryServices(excludeServiceName) {
+        if (!secondarySelect || !cfg) return;
+        const previousVal = secondarySelect.value;
+        secondarySelect.innerHTML = '';
+        const noneOpt = document.createElement('option');
+        noneOpt.value = '';
+        noneOpt.textContent = 'None (single service)';
+        secondarySelect.appendChild(noneOpt);
+
+        Object.entries(cfg.servicesCatalog).forEach(([cat, items]) => {
+          const group = document.createElement('optgroup');
+          group.label = cat;
+          items.forEach((svc) => {
+            if (svc.name === excludeServiceName) return;
+            const opt = document.createElement('option');
+            opt.value = svc.name;
+            const priceLabel = (svc.startsAt ? 'Starts at ' : '') + shared.formatINR(svc.price);
+            opt.textContent = `${svc.name} (${svc.duration} mins · ${priceLabel})`;
+            group.appendChild(opt);
+          });
+          if (group.children.length > 0) secondarySelect.appendChild(group);
+        });
+
+        if (previousVal && previousVal !== excludeServiceName) {
+          secondarySelect.value = previousVal;
+        }
+      }
+      populateSecondaryServices('');
+
+      // Populate Time Windows
+      if (timeSelect && cfg) {
+        cfg.timeWindows.forEach((slot) => {
+          const opt = document.createElement('option');
+          opt.value = slot.label;
+          opt.textContent = slot.label;
+          timeSelect.appendChild(opt);
+        });
+      }
+
+      // Date picker setup & Monday rejection
+      const now = new Date();
+      const todayISO = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, '0'),
+        String(now.getDate()).padStart(2, '0')
+      ].join('-');
+
+      function setFieldError(inputId, errorId, hasError, customMsg) {
+        const input = document.getElementById(inputId);
+        const err = document.getElementById(errorId);
+        if (!input || !err) return;
+        if (customMsg) err.textContent = customMsg;
+        input.setAttribute('aria-invalid', String(hasError));
+        input.classList.toggle('border-error', hasError);
+        input.classList.toggle('border-light-outline-variant', !hasError);
+        err.classList.toggle('hidden', !hasError);
+      }
+
+      function validateDateField() {
+        if (!dateInput) return true;
+        const val = dateInput.value;
+        if (!val) {
+          setFieldError('preferred-date', 'error-preferred-date', true, 'Please choose a preferred date (Tuesday – Sunday).');
+          return false;
+        }
+        if (val < todayISO) {
+          setFieldError('preferred-date', 'error-preferred-date', true, 'Please select today or a future date (Tuesday – Sunday).');
+          return false;
+        }
+        const picked = new Date(val + 'T00:00:00');
+        if (picked.getDay() === 1) {
+          setFieldError('preferred-date', 'error-preferred-date', true, 'ÉLORA is closed on Mondays. Please select a Tuesday – Sunday date.');
+          return false;
+        }
+        setFieldError('preferred-date', 'error-preferred-date', false);
+        return true;
+      }
+
+      if (dateInput) {
+        dateInput.setAttribute('min', todayISO);
+        dateInput.addEventListener('change', validateDateField);
+        dateInput.addEventListener('input', validateDateField);
+      }
+
+      function getCombinedSelectionTotals() {
+        const primaryName = serviceSelect ? serviceSelect.value : '';
+        const secondaryName = secondarySelect ? secondarySelect.value : '';
+        const primary = primaryName ? shared.findService(primaryName) : null;
+        const secondary = secondaryName ? shared.findService(secondaryName) : null;
+
+        if (!primary) return null;
+
+        const totalDuration = primary.duration + (secondary ? secondary.duration : 0);
+        const totalPrice = primary.price + (secondary ? secondary.price : 0);
+        const isVariable = Boolean(primary.startsAt || (secondary && secondary.startsAt));
+        const priceText = (isVariable ? 'Starts at ' : '') + shared.formatINR(totalPrice);
+
+        return { primary, secondary, totalDuration, totalPrice, priceText };
+      }
+
+      function updateSummaryAndTimeGuard() {
+        const totals = getCombinedSelectionTotals();
+
+        if (totals && serviceSummaryCard) {
+          serviceSummaryLabel.textContent = totals.secondary
+            ? `Selected: ${totals.primary.name} + ${totals.secondary.name}`
+            : `Selected: ${totals.primary.name}`;
+          serviceSummaryNote.textContent = totals.secondary
+            ? 'Combined session duration & illustrative estimate'
+            : 'Illustrative duration & starting estimate';
+          serviceSummaryMeta.textContent = `${totals.totalDuration} mins · ${totals.priceText}`;
+          serviceSummaryCard.classList.remove('hidden');
+        } else if (serviceSummaryCard) {
+          serviceSummaryCard.classList.add('hidden');
+        }
+
+        const tooLongForEvening = totals ? totals.totalDuration > MAX_EVENING_DURATION_MINS : false;
+        if (timeSelect) {
+          const eveningOpt = Array.from(timeSelect.options).find((o) => o.value === EVENING_SLOT);
+          if (eveningOpt) {
+            eveningOpt.disabled = tooLongForEvening;
+            if (tooLongForEvening && timeSelect.value === EVENING_SLOT) {
+              timeSelect.value = '';
+              setFieldError(
+                'preferred-time',
+                'error-preferred-time',
+                true,
+                `Total duration is ${totals.totalDuration} mins and cannot finish before our 8:30 PM closing time. Please select Morning, Midday, or Afternoon.`
+              );
+            }
+          }
+        }
+        if (timeHint) {
+          if (tooLongForEvening) {
+            timeHint.textContent = `Evening (6:00–8:00 PM) is unavailable for ${totals.totalDuration}-min sessions (salon closes at 8:30 PM).`;
+            timeHint.classList.add('text-error');
+            timeHint.classList.remove('text-light-on-surface-variant');
+          } else {
+            timeHint.textContent = 'Salon hours: 10:00 AM – 8:30 PM.';
+            timeHint.classList.remove('text-error');
+            timeHint.classList.add('text-light-on-surface-variant');
+          }
+        }
+      }
+
+      function populateServicesForCategory(cat, preselectService) {
+        if (!serviceSelect || !cfg) return;
+        serviceSelect.innerHTML = '';
+        const services = cfg.servicesCatalog[cat] || [];
+
+        if (services.length === 0) {
+          const placeholder = document.createElement('option');
+          placeholder.value = '';
+          placeholder.textContent = 'Select a category first';
+          serviceSelect.appendChild(placeholder);
+          serviceSelect.disabled = true;
+          populateSecondaryServices('');
+          updateSummaryAndTimeGuard();
+          return;
+        }
+
+        const defaultOpt = document.createElement('option');
+        defaultOpt.value = '';
+        defaultOpt.textContent = 'Select a service';
+        serviceSelect.appendChild(defaultOpt);
+
+        services.forEach((svc) => {
+          const opt = document.createElement('option');
+          opt.value = svc.name;
+          const priceLabel = (svc.startsAt ? 'Starts at ' : '') + shared.formatINR(svc.price);
+          opt.textContent = `${svc.name} (${svc.duration} mins · ${priceLabel})`;
+          serviceSelect.appendChild(opt);
+        });
+        serviceSelect.disabled = false;
+
+        if (preselectService && services.some((s) => s.name === preselectService)) {
+          serviceSelect.value = preselectService;
+        }
+        populateSecondaryServices(serviceSelect.value);
+        updateSummaryAndTimeGuard();
+      }
+
+      if (categorySelect) {
+        categorySelect.addEventListener('change', () => {
+          populateServicesForCategory(categorySelect.value);
+          setFieldError('service-category', 'error-service-category', false);
+          setFieldError('preferred-service', 'error-preferred-service', false);
+        });
+      }
+
+      if (serviceSelect) {
+        serviceSelect.addEventListener('change', () => {
+          setFieldError('preferred-service', 'error-preferred-service', false);
+          populateSecondaryServices(serviceSelect.value);
+          updateSummaryAndTimeGuard();
+        });
+      }
+
+      if (secondarySelect) {
+        secondarySelect.addEventListener('change', updateSummaryAndTimeGuard);
+      }
+
+      if (timeSelect) {
+        timeSelect.addEventListener('change', () => {
+          setFieldError('preferred-time', 'error-preferred-time', false);
+        });
+      }
+
+      // Live input clearing for guest fields
+      const fullNameEl = document.getElementById('full-name');
+      const phoneEl = document.getElementById('phone-number');
+      const emailEl = document.getElementById('guest-email');
+      if (fullNameEl) fullNameEl.addEventListener('input', () => setFieldError('full-name', 'error-full-name', false));
+      if (phoneEl) phoneEl.addEventListener('input', () => setFieldError('phone-number', 'error-phone-number', false));
+      if (emailEl) emailEl.addEventListener('input', () => setFieldError('guest-email', 'error-guest-email', false));
+
+      // Pre-fill category & service from URL query params
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const cat = params.get('category');
+        const svc = params.get('service');
+        if (cat && cfg && cfg.servicesCatalog[cat]) {
+          categorySelect.value = cat;
+          populateServicesForCategory(cat, svc);
+        }
+      } catch (e) {}
+
+      if (editEnquiryBtn) {
+        editEnquiryBtn.addEventListener('click', () => {
+          successBanner.classList.add('hidden');
+          form.classList.remove('hidden');
+          if (copyStatus) copyStatus.classList.add('hidden');
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          if (!latestSummaryText) return;
+          try {
+            await navigator.clipboard.writeText(latestSummaryText);
+            if (copyStatus) {
+              copyStatus.textContent = 'Enquiry summary copied to clipboard.';
+              copyStatus.classList.remove('hidden');
+            }
+          } catch (err) {
+            if (copyStatus) {
+              copyStatus.textContent = 'Copy unavailable in this browser context; please review the summary above.';
+              copyStatus.classList.remove('hidden');
+            }
+          }
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fullName = fullNameEl.value.trim();
+          const rawPhone = phoneEl.value.trim();
+          const guestEmail = emailEl.value.trim();
+          const category = categorySelect.value;
+          const service = serviceSelect.value;
+          const secondary = secondarySelect ? secondarySelect.value : '';
+          const stylist = stylistSelect ? stylistSelect.value : '';
+          const date = dateInput.value;
+          const time = timeSelect.value;
+          const message = document.getElementById('additional-message').value.trim();
+
+          const digits = rawPhone.replace(/\D/g, '');
+          const invalidName = fullName.length < 2;
+          const invalidPhone = !/^[6-9]\d{9}$/.test(digits);
+          const invalidEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail);
+          const invalidCat = !category;
+          const invalidSvc = !service;
+          const dateValid = validateDateField();
+
+          const totals = getCombinedSelectionTotals();
+          const tooLongForEvening = totals ? totals.totalDuration > MAX_EVENING_DURATION_MINS : false;
+          let invalidTime = !time;
+          let timeErrMsg = 'Please select a preferred time window.';
+          if (time === EVENING_SLOT && tooLongForEvening) {
+            invalidTime = true;
+            timeErrMsg = `Combined duration (${totals.totalDuration} mins) cannot finish before our 8:30 PM closing time. Please select Morning, Midday, or Afternoon.`;
+          }
+
+          setFieldError('full-name', 'error-full-name', invalidName);
+          setFieldError('phone-number', 'error-phone-number', invalidPhone);
+          setFieldError('guest-email', 'error-guest-email', invalidEmail);
+          setFieldError('service-category', 'error-service-category', invalidCat);
+          setFieldError('preferred-service', 'error-preferred-service', invalidSvc);
+          setFieldError('preferred-time', 'error-preferred-time', invalidTime, timeErrMsg);
+
+          if (invalidName || invalidPhone || invalidEmail || invalidCat || invalidSvc || !dateValid || invalidTime) {
+            if (errorSummaryText) {
+              errorSummaryText.textContent = (!dateValid && dateInput.value)
+                ? 'Please fix the highlighted fields (note: ÉLORA is closed on Mondays).'
+                : 'Please review and complete all required fields highlighted below before requesting your appointment.';
+            }
+            errorBanner.classList.remove('hidden');
+            successBanner.classList.add('hidden');
+            errorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            return;
+          }
+
+          errorBanner.classList.add('hidden');
+
+          const formattedPhone = `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`;
+          document.getElementById('summary-name').textContent = fullName;
+          document.getElementById('summary-phone').textContent = `${formattedPhone} · ${guestEmail}`;
+          document.getElementById('summary-service').textContent = secondary
+            ? `${category} — ${service} (+ ${secondary})`
+            : `${category} — ${service}`;
+          document.getElementById('summary-totals').textContent = totals
+            ? `${totals.totalDuration} mins · ${totals.priceText}`
+            : '';
+          document.getElementById('summary-schedule').textContent = stylist
+            ? `${date} · ${time} · ${stylist}`
+            : `${date} · ${time}`;
+
+          latestSummaryText = [
+            'Hello ÉLORA Concierge, I would like to request an appointment enquiry:',
+            `• Name: ${fullName}`,
+            `• Mobile: ${formattedPhone}`,
+            `• Email: ${guestEmail}`,
+            `• Category: ${category}`,
+            `• Primary Service: ${service}`,
+            secondary ? `• Secondary Service: ${secondary}` : '',
+            totals ? `• Total Duration & Estimate: ${totals.totalDuration} mins · ${totals.priceText}` : '',
+            stylist ? `• Stylist Preference: ${stylist}` : '',
+            `• Preferred Date: ${date}`,
+            `• Preferred Time: ${time}`,
+            message ? `• Additional Notes: ${message}` : ''
+          ].filter(Boolean).join('\n');
+
+          if (cfg && cfg.whatsappNumber && whatsappLink) {
+            whatsappLink.href = `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(latestSummaryText)}`;
+            whatsappLink.classList.remove('hidden');
+            if (nextStepCopy) {
+              nextStepCopy.innerHTML = 'Your appointment is <strong>not confirmed yet</strong>. Please send your prepared enquiry on WhatsApp so our concierge can verify stylist availability and confirm your slot.';
+            }
+          } else if (whatsappLink) {
+            whatsappLink.classList.add('hidden');
+          }
+
+          form.classList.add('hidden');
+          successBanner.classList.remove('hidden');
+          successBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
