@@ -103,44 +103,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-deep-espresso">
   <div class="min-h-screen flex flex-col">
 
-    <!-- SHARED HEADER -->
-    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
-      <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
-        <a href="../01-home/Home.html" class="font-display text-headline-md tracking-widest text-light-on-surface uppercase min-h-11 inline-flex items-center">
-          <span>ÉLORA</span>
-        </a>
-
-        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
-          <a href="../01-home/Home.html" aria-current="page" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface border-b border-champagne-gold pb-1">Home</a>
-          <a href="../02-about/About.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">About</a>
-          <a href="../03-services/Services.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Services</a>
-          <a href="../04-gallery/Gallery.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Gallery</a>
-          <a href="../06-contact/Contact.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Contact</a>
-        </nav>
-
-        <div class="flex items-center gap-gutter-md">
-          <a href="../05-book-appointment/BookAppointment.html" class="hidden sm:inline-flex items-center justify-center min-h-11 bg-light-primary text-light-on-primary px-6 py-3 rounded-sm uppercase tracking-widest font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-muted-taupe">
-            Book Appointment
-          </a>
-
-          <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-light-outline-variant text-light-on-surface transition-colors duration-state-change hover:border-light-primary">
-            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mobile Navigation Drawer -->
-      <div id="mobile-nav-drawer" class="hidden lg:hidden bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-md">
-        <nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
-          <a href="../01-home/Home.html" aria-current="page" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface border-l-2 border-champagne-gold pl-3">Home</a>
-          <a href="../02-about/About.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">About</a>
-          <a href="../03-services/Services.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Services</a>
-          <a href="../04-gallery/Gallery.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Gallery</a>
-          <a href="../06-contact/Contact.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Contact</a>
-          <a href="../05-book-appointment/BookAppointment.html" class="mt-2 min-h-12 inline-flex items-center justify-center bg-light-primary text-light-on-primary px-6 py-3.5 rounded-sm uppercase tracking-widest font-label text-label-lg">Book Appointment</a>
-        </nav>
-      </div>
-    </header>
+    <!-- SHARED HEADER (hydrated from assets/js/salon-config.js) -->
+    <header id="site-header" data-elora-page="home" class="sticky top-0 z-40 h-20 bg-light-surface border-b border-light-outline-variant"></header>
 
     <main class="flex-1">
       <!-- HERO SECTION: Asymmetric Editorial Composition -->
