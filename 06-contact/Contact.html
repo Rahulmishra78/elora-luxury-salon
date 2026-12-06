@@ -103,43 +103,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-deep-espresso">
   <div class="min-h-screen flex flex-col">
 
-    <!-- SHARED HEADER -->
-    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
-      <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
-        <a href="../01-home/Home.html" class="font-display text-headline-md tracking-widest text-light-on-surface uppercase min-h-11 inline-flex items-center">
-          <span>ÉLORA</span>
-        </a>
-
-        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
-          <a href="../01-home/Home.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Home</a>
-          <a href="../02-about/About.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">About</a>
-          <a href="../03-services/Services.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Services</a>
-          <a href="../04-gallery/Gallery.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">Gallery</a>
-          <a href="../06-contact/Contact.html" aria-current="page" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface border-b border-champagne-gold pb-1">Contact</a>
-        </nav>
-
-        <div class="flex items-center gap-gutter-md">
-          <a href="../05-book-appointment/BookAppointment.html" class="hidden sm:inline-flex items-center justify-center min-h-11 bg-light-primary text-light-on-primary px-6 py-3 rounded-sm uppercase tracking-widest font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-muted-taupe">
-            Book Appointment
-          </a>
-
-          <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-light-outline-variant text-light-on-surface transition-colors duration-state-change hover:border-light-primary">
-            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="mobile-nav-drawer" class="hidden lg:hidden bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-md">
-        <nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
-          <a href="../01-home/Home.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Home</a>
-          <a href="../02-about/About.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">About</a>
-          <a href="../03-services/Services.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Services</a>
-          <a href="../04-gallery/Gallery.html" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">Gallery</a>
-          <a href="../06-contact/Contact.html" aria-current="page" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface border-l-2 border-champagne-gold pl-3">Contact</a>
-          <a href="../05-book-appointment/BookAppointment.html" class="mt-2 min-h-12 inline-flex items-center justify-center bg-light-primary text-light-on-primary px-6 py-3.5 rounded-sm uppercase tracking-widest font-label text-label-lg">Book Appointment</a>
-        </nav>
-      </div>
-    </header>
+    <!-- SHARED HEADER (hydrated from assets/js/salon-config.js) -->
+    <header id="site-header" data-elora-page="contact" class="sticky top-0 z-40 h-20 bg-light-surface border-b border-light-outline-variant"></header>
 
     <main class="flex-1">
       <!-- CONTACT HERO -->
@@ -314,6 +279,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
+        </div>
+      </section>
+
+      <!-- FREQUENTLY ASKED QUESTIONS -->
+      <section id="faq" aria-labelledby="faq-heading" class="max-w-5xl mx-auto px-page-margin lg:px-gutter-xl pb-section-sm lg:pb-section-lg">
+        <div class="flex flex-col gap-gutter-sm pb-gutter-lg mb-gutter-lg border-b border-light-outline-variant">
+          <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">CLIENT GUIDE</span>
+          <h2 id="faq-heading" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant border-b border-light-outline-variant">
+          <details class="group py-gutter-md" open>
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-11 font-title text-title-lg text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change">
+              <span>What are ÉLORA's opening hours and closed days?</span>
+              <span class="material-symbols-outlined text-champagne-gold transition-transform duration-state-change group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
+            </summary>
+            <p class="pt-gutter-sm pb-gutter-xs font-body text-body-md text-light-on-surface-variant max-w-3xl">
+              ÉLORA welcomes guests Tuesday through Sunday from 10:00 AM to 8:30 PM. We remain closed on Mondays for ongoing team education and atelier care.
+            </p>
+          </details>
+
+          <details class="group py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-11 font-title text-title-lg text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change">
+              <span>How do I book an appointment or check live availability?</span>
+              <span class="material-symbols-outlined text-champagne-gold transition-transform duration-state-change group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
+            </summary>
+            <p class="pt-gutter-sm pb-gutter-xs font-body text-body-md text-light-on-surface-variant max-w-3xl">
+              You can submit an appointment request directly on our <a href="../05-book-appointment/BookAppointment.html" class="text-light-on-surface underline decoration-champagne-gold underline-offset-4">Book Appointment</a> page or tap the floating WhatsApp <strong>Book a Slot</strong> button to message our concierge at <span class="font-mono text-mono-md">+91 6378253849</span>.
+            </p>
+          </details>
+
+          <details class="group py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-11 font-title text-title-lg text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change">
+              <span>Why are longer colour or smoothing rituals restricted in the evening slot?</span>
+              <span class="material-symbols-outlined text-champagne-gold transition-transform duration-state-change group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
+            </summary>
+            <p class="pt-gutter-sm pb-gutter-xs font-body text-body-md text-light-on-surface-variant max-w-3xl">
+              Extended sessions such as Balayage (180 mins), Smoothening (165 mins), Highlights (150 mins), and Keratin Treatment (150 mins) must finish before our 8:30 PM closing time, so they are scheduled in Morning, Midday, or Afternoon windows rather than 6:00 PM – 8:00 PM.
+            </p>
+          </details>
+
+          <details class="group py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-11 font-title text-title-lg text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change">
+              <span>Is a personal consultation included before hair, skin, or bridal services?</span>
+              <span class="material-symbols-outlined text-champagne-gold transition-transform duration-state-change group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
+            </summary>
+            <p class="pt-gutter-sm pb-gutter-xs font-body text-body-md text-light-on-surface-variant max-w-3xl">
+              Yes. Every appointment begins with a complimentary 10-minute personal consultation to tailor cut, formula, or skincare around your goals, and bridal consultations or draping trials can be booked ahead of your celebration date.
+            </p>
+          </details>
+
+          <details class="group py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-11 font-title text-title-lg text-light-on-surface hover:text-light-on-surface-variant transition-colors duration-state-change">
+              <span>What is your rescheduling policy and pricing structure?</span>
+              <span class="material-symbols-outlined text-champagne-gold transition-transform duration-state-change group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
+            </summary>
+            <p class="pt-gutter-sm pb-gutter-xs font-body text-body-md text-light-on-surface-variant max-w-3xl">
+              Kindly notify us at least 4 hours in advance for any schedule changes. Services marked <span class="italic">Starts at ₹...</span> vary with hair length and density, and final pricing is always confirmed during consultation prior to service.
+            </p>
+          </details>
         </div>
       </section>
 
