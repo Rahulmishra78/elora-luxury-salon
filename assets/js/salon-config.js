@@ -95,7 +95,112 @@
 
   let closeMobileDrawerFn = null;
 
+  const HEADER_NAV_ITEMS = [
+    { key: 'home', label: 'Home', href: '../01-home/Home.html' },
+    { key: 'about', label: 'About', href: '../02-about/About.html' },
+    { key: 'services', label: 'Services', href: '../03-services/Services.html' },
+    { key: 'gallery', label: 'Gallery', href: '../04-gallery/Gallery.html' },
+    { key: 'faq', label: 'FAQ', href: '../06-contact/Contact.html#faq' },
+    { key: 'contact', label: 'Contact', href: '../06-contact/Contact.html' }
+  ];
+
+  function resolveActiveNavKey(headerEl) {
+    const pageKey = (headerEl && headerEl.getAttribute('data-elora-page')) || '';
+    if (pageKey === 'contact' && global.location && global.location.hash === '#faq') {
+      return 'faq';
+    }
+    if (pageKey) return pageKey;
+    const path = (global.location && global.location.pathname) || '';
+    if (path.includes('02-about')) return 'about';
+    if (path.includes('03-services')) return 'services';
+    if (path.includes('04-gallery')) return 'gallery';
+    if (path.includes('05-book-appointment')) return 'book';
+    if (path.includes('06-contact')) return global.location.hash === '#faq' ? 'faq' : 'contact';
+    return 'home';
+  }
+
+  function updateHeaderActiveState() {
+    const header = document.getElementById('site-header') || document.querySelector('header');
+    if (!header) return;
+    const activeKey = resolveActiveNavKey(header);
+
+    header.querySelectorAll('nav[aria-label="Primary Navigation"] a[data-nav-key]').forEach((link) => {
+      const isCurrent = link.getAttribute('data-nav-key') === activeKey;
+      if (isCurrent) {
+        link.setAttribute('aria-current', 'page');
+        link.classList.add('text-light-on-surface', 'border-b', 'border-champagne-gold');
+        link.classList.remove('text-light-on-surface-variant', 'hover:text-light-on-surface');
+      } else {
+        link.removeAttribute('aria-current');
+        link.classList.remove('text-light-on-surface', 'border-b', 'border-champagne-gold');
+        link.classList.add('text-light-on-surface-variant', 'hover:text-light-on-surface');
+      }
+    });
+
+    header.querySelectorAll('nav[aria-label="Mobile Navigation"] a[data-nav-key]').forEach((link) => {
+      const isCurrent = link.getAttribute('data-nav-key') === activeKey;
+      if (isCurrent) {
+        link.setAttribute('aria-current', 'page');
+        link.classList.add('text-light-on-surface', 'border-l-2', 'border-champagne-gold');
+        link.classList.remove('text-light-on-surface-variant', 'hover:text-light-on-surface');
+      } else {
+        link.removeAttribute('aria-current');
+        link.classList.remove('text-light-on-surface', 'border-l-2', 'border-champagne-gold');
+        link.classList.add('text-light-on-surface-variant', 'hover:text-light-on-surface');
+      }
+    });
+
+    const bookBtn = header.querySelector('a[data-nav-cta="book"]');
+    if (bookBtn) {
+      if (activeKey === 'book') bookBtn.setAttribute('aria-current', 'page');
+      else bookBtn.removeAttribute('aria-current');
+    }
+  }
+
+  function renderSharedHeader() {
+    const header = document.getElementById('site-header');
+    if (!header || header.getAttribute('data-header-ready') === 'true') return;
+
+    const desktopLinks = HEADER_NAV_ITEMS.map(
+      (item) =>
+        `<a href="${item.href}" data-nav-key="${item.key}" class="font-label text-[11px] leading-4 tracking-[0.12em] lg:text-label-lg lg:tracking-widest uppercase whitespace-nowrap text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change pb-1">${item.label}</a>`
+    ).join('');
+
+    const mobileLinks = HEADER_NAV_ITEMS.map(
+      (item) =>
+        `<a href="${item.href}" data-nav-key="${item.key}" class="min-h-11 flex items-center font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-on-surface pl-3">${item.label}</a>`
+    ).join('');
+
+    header.innerHTML =
+      '<div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl h-20 flex items-center justify-between gap-4 lg:gap-gutter-lg">' +
+      '<a href="../01-home/Home.html" class="font-display text-headline-md tracking-widest text-light-on-surface uppercase min-h-11 inline-flex items-center shrink-0">' +
+      '<span>ÉLORA</span>' +
+      '</a>' +
+      '<nav aria-label="Primary Navigation" class="hidden md:flex flex-1 items-center justify-center md:gap-4 lg:gap-7 xl:gap-8">' +
+      desktopLinks +
+      '</nav>' +
+      '<div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">' +
+      '<a href="../05-book-appointment/BookAppointment.html" data-nav-cta="book" class="hidden sm:inline-flex items-center justify-center min-h-11 bg-light-primary text-light-on-primary px-5 py-2.5 md:px-4 md:py-2.5 lg:px-6 lg:py-3 rounded-sm uppercase text-[11px] tracking-[0.12em] lg:text-label-lg lg:tracking-widest font-label whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-muted-taupe">' +
+      'Book Appointment' +
+      '</a>' +
+      '<button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-light-outline-variant text-light-on-surface transition-colors duration-state-change hover:border-light-primary">' +
+      '<span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>' +
+      '</button>' +
+      '</div>' +
+      '</div>' +
+      '<div id="mobile-nav-drawer" class="hidden md:hidden bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-md shadow-sm">' +
+      '<nav aria-label="Mobile Navigation" class="flex flex-col gap-1">' +
+      mobileLinks +
+      '<a href="../05-book-appointment/BookAppointment.html" data-nav-cta="book" class="mt-2 min-h-12 inline-flex items-center justify-center bg-light-primary text-light-on-primary px-6 py-3.5 rounded-sm uppercase tracking-widest font-label text-label-lg hover:bg-muted-taupe transition-colors duration-state-change">Book Appointment</a>' +
+      '</nav>' +
+      '</div>';
+
+    header.setAttribute('data-header-ready', 'true');
+    updateHeaderActiveState();
+  }
+
   function initNavigation() {
+    renderSharedHeader();
     const header = document.querySelector('header');
     const menuBtn = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-nav-drawer');
@@ -126,6 +231,8 @@
         menuBtn.focus();
       }
     });
+
+    global.addEventListener('hashchange', updateHeaderActiveState);
 
     document.addEventListener('click', (e) => {
       if (
@@ -397,6 +504,8 @@
     formatINR,
     findService,
     buildWhatsAppBookingUrl,
+    renderSharedHeader,
+    updateHeaderActiveState,
     initNavigation,
     initPageTransitions,
     initImageReveals,
@@ -404,7 +513,12 @@
     initFloatingWhatsApp
   };
 
+  if (document.getElementById('site-header')) {
+    renderSharedHeader();
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    renderSharedHeader();
     initNavigation();
     initPageTransitions();
     initImageReveals();
