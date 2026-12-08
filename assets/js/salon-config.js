@@ -172,16 +172,17 @@
     ).join('');
 
     header.innerHTML =
-      '<div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl h-20 flex items-center justify-between gap-4 lg:gap-gutter-lg">' +
-      '<a href="../01-home/Home.html" class="font-display text-headline-md tracking-widest text-light-on-surface uppercase min-h-11 inline-flex items-center shrink-0">' +
+      '<div class="max-w-7xl mx-auto px-4 sm:px-page-margin lg:px-gutter-xl h-20 flex items-center justify-between gap-3 sm:gap-4 lg:gap-gutter-lg">' +
+      '<a href="../01-home/Home.html" class="font-display text-[24px] sm:text-headline-md tracking-widest text-light-on-surface uppercase min-h-11 inline-flex items-center shrink-0">' +
       '<span>ÉLORA</span>' +
       '</a>' +
       '<nav aria-label="Primary Navigation" class="hidden md:flex flex-1 items-center justify-center md:gap-4 lg:gap-7 xl:gap-8">' +
       desktopLinks +
       '</nav>' +
-      '<div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">' +
-      '<a href="../05-book-appointment/BookAppointment.html" data-nav-cta="book" class="hidden sm:inline-flex items-center justify-center min-h-11 bg-light-primary text-light-on-primary px-5 py-2.5 md:px-4 md:py-2.5 lg:px-6 lg:py-3 rounded-sm uppercase text-[11px] tracking-[0.12em] lg:text-label-lg lg:tracking-widest font-label whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-muted-taupe">' +
-      'Book Appointment' +
+      '<div class="flex items-center gap-2 sm:gap-gutter-md shrink-0">' +
+      '<a href="../05-book-appointment/BookAppointment.html" data-nav-cta="book" class="inline-flex items-center justify-center min-h-11 bg-light-primary text-light-on-primary px-3.5 py-2 sm:px-5 sm:py-2.5 md:px-4 md:py-2.5 lg:px-6 lg:py-3 rounded-sm uppercase text-[10px] sm:text-[11px] tracking-[0.12em] lg:text-label-lg lg:tracking-widest font-label whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-muted-taupe">' +
+      '<span class="sm:hidden">Book Now</span>' +
+      '<span class="hidden sm:inline">Book Appointment</span>' +
       '</a>' +
       '<button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-light-outline-variant text-light-on-surface transition-colors duration-state-change hover:border-light-primary">' +
       '<span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>' +
