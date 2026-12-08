@@ -98,7 +98,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Lato:wght@300;400;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/elora.css?v=20261206b">
+  <link rel="stylesheet" href="../assets/css/elora.css?v=20261208a">
   <style>
     /* Homepage Editorial Enhancements — strictly scoped to 01-home/Home.html */
     .home-hero-title {
@@ -292,9 +292,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <main class="flex-1">
       <!-- STAGE 1 / HERO SECTION: Editorial Split Showcase -->
-      <section class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl pt-7 pb-12 lg:py-14">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div class="lg:col-span-6 flex flex-col gap-5 lg:gap-6">
+      <section class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl pt-5 pb-10 sm:pt-7 sm:pb-12 lg:py-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-4 sm:gap-5 lg:gap-6">
             <div class="flex items-center gap-gutter-md">
               <span class="w-8 h-px bg-champagne-gold" aria-hidden="true"></span>
               <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
@@ -310,7 +310,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               Experience exceptional hair, beauty and grooming services crafted around your individuality—in a calm, appointment-led atelier.
             </p>
 
-            <div class="flex flex-wrap items-center gap-3 sm:gap-gutter-md pt-1">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-gutter-md pt-1">
               <a href="../05-book-appointment/BookAppointment.html" class="min-h-12 inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary px-6 sm:px-7 py-3.5 rounded-sm uppercase tracking-widest font-label text-label-sm sm:text-label-lg transition-colors duration-state-change ease-state-change hover:bg-muted-taupe">
                 <span>Book an Appointment</span>
                 <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
@@ -321,18 +321,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </a>
             </div>
 
-            <div class="pt-5 mt-1 border-t border-light-outline-variant grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-lg">
+            <div class="pt-4 sm:pt-5 mt-1 border-t border-light-outline-variant grid grid-cols-3 gap-2.5 sm:gap-4 max-w-lg">
               <div class="flex flex-col gap-0.5">
-                <span class="font-mono text-mono-md text-light-on-surface">10 MIN</span>
-                <span class="font-body text-body-sm text-light-on-surface-variant">Complimentary consultation</span>
+                <span class="font-mono text-[12px] sm:text-mono-md text-light-on-surface">10 MIN</span>
+                <span class="font-body text-[11px] leading-4 sm:text-body-sm text-light-on-surface-variant">Free consultation</span>
               </div>
               <div class="flex flex-col gap-0.5">
-                <span class="font-mono text-mono-md text-light-on-surface">TUE – SUN</span>
-                <span class="font-body text-body-sm text-light-on-surface-variant">10:00 AM – 8:30 PM</span>
+                <span class="font-mono text-[12px] sm:text-mono-md text-light-on-surface">TUE – SUN</span>
+                <span class="font-body text-[11px] leading-4 sm:text-body-sm text-light-on-surface-variant">10 AM – 8:30 PM</span>
               </div>
-              <div class="col-span-2 sm:col-span-1 flex flex-col gap-0.5">
-                <span class="font-mono text-mono-md text-light-on-surface">5 STUDIOS</span>
-                <span class="font-body text-body-sm text-light-on-surface-variant">Hair · Skin · Bridal</span>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-mono text-[12px] sm:text-mono-md text-light-on-surface">5 STUDIOS</span>
+                <span class="font-body text-[11px] leading-4 sm:text-body-sm text-light-on-surface-variant">Hair · Skin · Bridal</span>
               </div>
             </div>
           </div>
@@ -345,12 +345,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </div>
 
-              <!-- Secondary overlapping atelier detail plate (desktop/tablet accent) -->
-              <div class="hidden sm:block absolute -bottom-5 left-0 lg:left-0 w-40 md:w-44 bg-light-surface p-1.5 border border-light-outline-variant rounded-sm shadow-sm">
+              <!-- Secondary overlapping atelier detail plate (responsive mobile + desktop accent) -->
+              <div class="block absolute bottom-3 left-3 sm:-bottom-5 sm:left-0 w-28 sm:w-44 bg-light-surface p-1 sm:p-1.5 border border-light-outline-variant rounded-sm shadow-sm">
                 <div class="aspect-[4/3] w-full overflow-hidden bg-soft-beige">
                   <img src="../assets/images/private-atelier-station.jpg" width="1200" height="896" loading="eager" alt="ÉLORA private styling suite with brushed brass arched mirror" class="w-full h-full object-cover">
                 </div>
-                <span class="block pt-1.5 px-1 font-label text-[10px] uppercase tracking-widest text-light-on-surface-variant">Private Atelier</span>
+                <span class="block pt-1 px-0.5 sm:px-1 font-label text-[9px] sm:text-[10px] uppercase tracking-widest text-light-on-surface-variant">Private Atelier</span>
               </div>
             </div>
           </div>
@@ -926,7 +926,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </div>
 
-  <script src="../assets/js/salon-config.js?v=20261206b"></script>
+  <script src="../assets/js/salon-config.js?v=20261208a"></script>
   <script>
     (function () {
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
